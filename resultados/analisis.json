@@ -1,0 +1,429 @@
+{
+  "total": {
+    "perfiles": 18501,
+    "casas": {
+      "Gryffindor": 4134,
+      "Ravenclaw": 3965,
+      "Hufflepuff": 4867,
+      "Slytherin": 5535
+    },
+    "empates_exactos": 0,
+    "casos_cercanos": 3968,
+    "pares_cercanos": [
+      {
+        "casas": [
+          "Hufflepuff",
+          "Ravenclaw"
+        ],
+        "casos": 759
+      },
+      {
+        "casas": [
+          "Gryffindor",
+          "Ravenclaw"
+        ],
+        "casos": 726
+      },
+      {
+        "casas": [
+          "Ravenclaw",
+          "Slytherin"
+        ],
+        "casos": 678
+      },
+      {
+        "casas": [
+          "Gryffindor",
+          "Slytherin"
+        ],
+        "casos": 639
+      },
+      {
+        "casas": [
+          "Gryffindor",
+          "Hufflepuff"
+        ],
+        "casos": 629
+      },
+      {
+        "casas": [
+          "Hufflepuff",
+          "Slytherin"
+        ],
+        "casos": 537
+      }
+    ]
+  },
+  "por_fuente": {
+    "anglim": {
+      "filas": 15552,
+      "adultos_elegibles": 15552,
+      "incompletos": 0,
+      "otros_contextos": 0,
+      "nombre": "Anglim y Marty 2025 · postulantes",
+      "url": "https://osf.io/download/z74vt/",
+      "sha256": "afe8dedf6e1f1d4d4e535d5a6f6db6763e0d2b54fd9dfd7a836a160a51edc493",
+      "sin_prioridades": 0,
+      "perfiles": 15552,
+      "casas": {
+        "Gryffindor": 3460,
+        "Ravenclaw": 3354,
+        "Hufflepuff": 4477,
+        "Slytherin": 4261
+      },
+      "empates_exactos": 0,
+      "casos_cercanos": 3446,
+      "pares_cercanos": [
+        {
+          "casas": [
+            "Hufflepuff",
+            "Ravenclaw"
+          ],
+          "casos": 691
+        },
+        {
+          "casas": [
+            "Gryffindor",
+            "Ravenclaw"
+          ],
+          "casos": 614
+        },
+        {
+          "casas": [
+            "Gryffindor",
+            "Hufflepuff"
+          ],
+          "casos": 580
+        },
+        {
+          "casas": [
+            "Ravenclaw",
+            "Slytherin"
+          ],
+          "casos": 576
+        },
+        {
+          "casas": [
+            "Gryffindor",
+            "Slytherin"
+          ],
+          "casos": 505
+        },
+        {
+          "casas": [
+            "Hufflepuff",
+            "Slytherin"
+          ],
+          "casos": 480
+        }
+      ]
+    },
+    "anglim-control": {
+      "filas": 9690,
+      "adultos_elegibles": 1806,
+      "incompletos": 0,
+      "otros_contextos": 7884,
+      "nombre": "Anglim et al. 2022 · comparación",
+      "url": "https://osf.io/download/dqw2u/",
+      "sha256": "ed8e9d2410c6eaafbfa8e460c1a69c99e5aecdbaf5fa67f85617f447e5fb4a4b",
+      "sin_prioridades": 1,
+      "perfiles": 1805,
+      "casas": {
+        "Gryffindor": 437,
+        "Ravenclaw": 318,
+        "Hufflepuff": 243,
+        "Slytherin": 807
+      },
+      "empates_exactos": 0,
+      "casos_cercanos": 334,
+      "pares_cercanos": [
+        {
+          "casas": [
+            "Gryffindor",
+            "Slytherin"
+          ],
+          "casos": 95
+        },
+        {
+          "casas": [
+            "Gryffindor",
+            "Ravenclaw"
+          ],
+          "casos": 65
+        },
+        {
+          "casas": [
+            "Ravenclaw",
+            "Slytherin"
+          ],
+          "casos": 62
+        },
+        {
+          "casas": [
+            "Hufflepuff",
+            "Slytherin"
+          ],
+          "casos": 40
+        },
+        {
+          "casas": [
+            "Gryffindor",
+            "Hufflepuff"
+          ],
+          "casos": 39
+        },
+        {
+          "casas": [
+            "Hufflepuff",
+            "Ravenclaw"
+          ],
+          "casos": 33
+        }
+      ]
+    },
+    "jakob": {
+      "filas": 988,
+      "adultos_elegibles": 896,
+      "incompletos": 0,
+      "celdas_reconstruidas": 155,
+      "nombre": "Jakob et al. 2019 · participantes en línea",
+      "url": "https://osf.io/download/kcxmj/",
+      "sha256": "17d234a58168dc96c1033d9903710aef8ab5edbf595b495e086e18935a03110b",
+      "sin_prioridades": 3,
+      "perfiles": 893,
+      "casas": {
+        "Gryffindor": 191,
+        "Ravenclaw": 253,
+        "Hufflepuff": 135,
+        "Slytherin": 314
+      },
+      "empates_exactos": 0,
+      "casos_cercanos": 141,
+      "pares_cercanos": [
+        {
+          "casas": [
+            "Gryffindor",
+            "Ravenclaw"
+          ],
+          "casos": 37
+        },
+        {
+          "casas": [
+            "Hufflepuff",
+            "Ravenclaw"
+          ],
+          "casos": 31
+        },
+        {
+          "casas": [
+            "Ravenclaw",
+            "Slytherin"
+          ],
+          "casos": 30
+        },
+        {
+          "casas": [
+            "Gryffindor",
+            "Slytherin"
+          ],
+          "casos": 21
+        },
+        {
+          "casas": [
+            "Hufflepuff",
+            "Slytherin"
+          ],
+          "casos": 13
+        },
+        {
+          "casas": [
+            "Gryffindor",
+            "Hufflepuff"
+          ],
+          "casos": 9
+        }
+      ]
+    },
+    "mifsud": {
+      "filas": 251,
+      "adultos_elegibles": 251,
+      "incompletos": 0,
+      "nombre": "Mifsud y Sammut 2023 · Prolific",
+      "url": "https://redivis.com/api/v1/tables/datapages.item_response_warehouse_9%3Av4_0.mifsud_2023_pvq_rr/rows?format=csv",
+      "sha256": "a9b5715b1ae00d6e85c6123d3d467c9692069a83ec14901ab4d7ca8c3ce15e42",
+      "sin_prioridades": 0,
+      "perfiles": 251,
+      "casas": {
+        "Gryffindor": 46,
+        "Ravenclaw": 40,
+        "Hufflepuff": 12,
+        "Slytherin": 153
+      },
+      "empates_exactos": 0,
+      "casos_cercanos": 47,
+      "pares_cercanos": [
+        {
+          "casas": [
+            "Gryffindor",
+            "Slytherin"
+          ],
+          "casos": 18
+        },
+        {
+          "casas": [
+            "Ravenclaw",
+            "Slytherin"
+          ],
+          "casos": 10
+        },
+        {
+          "casas": [
+            "Gryffindor",
+            "Ravenclaw"
+          ],
+          "casos": 10
+        },
+        {
+          "casas": [
+            "Hufflepuff",
+            "Slytherin"
+          ],
+          "casos": 4
+        },
+        {
+          "casas": [
+            "Hufflepuff",
+            "Ravenclaw"
+          ],
+          "casos": 4
+        },
+        {
+          "casas": [
+            "Gryffindor",
+            "Hufflepuff"
+          ],
+          "casos": 1
+        }
+      ]
+    }
+  },
+  "patrones_identicos_entre_fuentes": 0,
+  "misma_casa_con_pesos_de_valores_iguales": 15831,
+  "misma_casa_con_peso_igual_por_fuente": 15159,
+  "con_peso_igual_por_fuente": {
+    "perfiles": 18501,
+    "casas": {
+      "Gryffindor": 3660,
+      "Ravenclaw": 3248,
+      "Hufflepuff": 7712,
+      "Slytherin": 3881
+    },
+    "empates_exactos": 0,
+    "casos_cercanos": 4273,
+    "pares_cercanos": [
+      {
+        "casas": [
+          "Hufflepuff",
+          "Ravenclaw"
+        ],
+        "casos": 1081
+      },
+      {
+        "casas": [
+          "Gryffindor",
+          "Hufflepuff"
+        ],
+        "casos": 927
+      },
+      {
+        "casas": [
+          "Hufflepuff",
+          "Slytherin"
+        ],
+        "casos": 708
+      },
+      {
+        "casas": [
+          "Gryffindor",
+          "Ravenclaw"
+        ],
+        "casos": 603
+      },
+      {
+        "casas": [
+          "Gryffindor",
+          "Slytherin"
+        ],
+        "casos": 543
+      },
+      {
+        "casas": [
+          "Ravenclaw",
+          "Slytherin"
+        ],
+        "casos": 411
+      }
+    ]
+  },
+  "diferencias_de_valores": {
+    "Gryffindor": {
+      "Búsqueda de desafíos": 0.7800439244552924,
+      "Autonomía para actuar": 0.2775505512104146,
+      "Justicia e igualdad": 0.0993181581706628
+    },
+    "Ravenclaw": {
+      "Autonomía de pensamiento": 0.6276363909761522,
+      "Tolerancia": 0.2360441979772121
+    },
+    "Hufflepuff": {
+      "Cuidado de los cercanos": 0.397256996731595,
+      "Ser digno de confianza": 0.3473544044535757,
+      "Justicia e igualdad": 0.35765277584790556
+    },
+    "Slytherin": {
+      "Logro": 0.4280093317443899,
+      "Control de recursos": 0.6873238725683017,
+      "Cuidado de la imagen pública": 0.45465277058387354
+    }
+  },
+  "calibracion": {
+    "Gryffindor": [
+      0.2064601534103894,
+      0.46341500141138176
+    ],
+    "Ravenclaw": [
+      0.5283256381589615,
+      0.5241717988522782
+    ],
+    "Hufflepuff": [
+      0.8590074631654177,
+      0.3906596255154888
+    ],
+    "Slytherin": [
+      -0.5378599734296012,
+      0.5152748300494662
+    ]
+  },
+  "pesos": {
+    "Gryffindor": {
+      "Búsqueda de desafíos": 2,
+      "Autonomía para actuar": 1,
+      "Justicia e igualdad": 1
+    },
+    "Ravenclaw": {
+      "Autonomía de pensamiento": 3,
+      "Tolerancia": 1
+    },
+    "Hufflepuff": {
+      "Cuidado de los cercanos": 1,
+      "Ser digno de confianza": 1,
+      "Justicia e igualdad": 1
+    },
+    "Slytherin": {
+      "Logro": 2,
+      "Control de recursos": 1,
+      "Cuidado de la imagen pública": 1
+    }
+  },
+  "umbral_cercania": 0.2
+}
