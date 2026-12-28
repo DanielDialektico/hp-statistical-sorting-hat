@@ -1,6 +1,6 @@
 {
   "name": "sombrero-dialektico",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Dialéktico",
   "description": "El Sombrero de valores de Dialéktico",
   "private": true,
@@ -31,11 +31,12 @@
       "oneClick": false,
       "perMachine": false,
       "allowElevation": false,
-      "runAfterFinish": false,
+      "runAfterFinish": true,
       "installerLanguages": [
         "es"
       ],
-      "language": "3082"
+      "language": "3082",
+      "allowToChangeInstallationDirectory": true
     }
   }
 }

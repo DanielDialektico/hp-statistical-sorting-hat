@@ -25,6 +25,12 @@ app.whenReady().then(async()=>{
     for(const type of ['keyDown','keyUp']) page.sendInputEvent({type,keyCode})
     await wait(20)
   }
+  const faceMoves = async () => {
+    const animated = await js(`Array.from(document.querySelectorAll('.eye, .mouth'))
+      .filter(feature => feature.getAnimations().some(animation => animation.playState === 'running'))
+      .length`)
+    assert.equal(animated, 3, 'Debe animar la boca y ambos ojos')
+  }
   const guide=async()=>{
     await click('#wizard')
     assert.equal(await js("document.querySelector('dialog').open"),true)
@@ -35,12 +41,14 @@ app.whenReady().then(async()=>{
   assert.ok(await js("Array.from(document.images).every(i=>i.naturalWidth>0)"))
   await guide()
   await click('#start')
+  await faceMoves()
   await guide()
   await click('#hat')
   assert.ok(await js("document.querySelector('output').textContent"))
   await click('#choices button')
   await click('#choices button',2)
   assert.match(await js("document.querySelector('#counter').textContent"),/03/)
+  await faceMoves()
   await click('#back')
   await click('#back')
   await click('#back')
@@ -52,6 +60,7 @@ app.whenReady().then(async()=>{
     else await click('#choices button:nth-child('+n+')')
   }
   assert.equal(await js("document.querySelector('h2').textContent"),'Ravenclaw')
+  await faceMoves()
   await guide()
   for(const n of [2,3,1]){
     await click('nav button:nth-child('+n+')')
@@ -64,6 +73,14 @@ app.whenReady().then(async()=>{
   await click('#reset')
   await click('#start')
   assert.equal(await js("document.querySelectorAll('[aria-pressed=true]').length"),0)
+  page.debugger.attach('1.3')
+  await page.debugger.sendCommand('Emulation.setEmulatedMedia', {
+    features: [{name: 'prefers-reduced-motion', value: 'reduce'}]
+  })
+  assert.ok(await js("matchMedia('(prefers-reduced-motion: reduce)').matches"))
+  await key('5')
+  assert.equal(await js("document.querySelector('.mouth').getAnimations().length"),0)
+  page.debugger.detach()
   assert.deepEqual(errors,[])
   console.log('OK: ratón, teclado, guía, 57 respuestas, modelos, revisión, reinicio')
   app.exit(0)

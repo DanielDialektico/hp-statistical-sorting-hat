@@ -9,16 +9,31 @@ button{cursor:pointer;background:transparent;border:none;color:#edd8d0;font:600 
 button:hover,button:focus-visible{color:#ffdb7f;filter:brightness(1.15)}
 button:focus-visible{outline:2px solid #fff}
 main{height:calc(100vh - 58px);position:relative}
-.scene{position:relative;background:url(../assets/portada.png) center top/cover;height:100%;overflow:hidden}
+.scene{position:relative;height:100%;overflow:hidden;container-type:size}
+.scene-art{
+  position:absolute;left:50%;top:36%;transform:translate(-50%,-36%);
+  width:max(100cqw,100cqh * 1731 / 909);aspect-ratio:1731/909;
+  background:url(../assets/portada.png) center/100% 100%;
+}
 .home .scene{height:70%}
 .home .scene:after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#160e20);pointer-events:none}
-#hat{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);height:37%;aspect-ratio:1.55}
-.home #hat{top:max(36%,10vw)}
-#hat span{position:absolute;left:0;top:45%;font-size:26px;color:#ffdb70;text-shadow:0 0 10px orange;animation:shine 2s infinite}
-#hat span+span{left:74%;top:18%;animation-delay:-.7s}
-#hat span:last-child{left:91%;top:70%;animation-delay:-1.3s}
-#hat:hover{background:radial-gradient(ellipse,#ffad523d,transparent 70%)}
-#hat:hover span{font-size:38px}
+#hat{position:absolute;left:39%;top:22%;width:21%;height:28%;padding:0;isolation:isolate}
+#hat:hover{background:radial-gradient(ellipse,#ffad5228,transparent 70%)}
+.eye,.mouth{position:absolute;display:block;background:#1b0718;pointer-events:none}
+.eye{
+  top:46%;width:12%;height:8%;
+  clip-path:polygon(0 0,28% 0,28% 18%,52% 18%,52% 36%,76% 36%,76% 53%,100% 53%,100% 76%,71% 76%,71% 100%,28% 100%,28% 80%,0 80%);
+  background:linear-gradient(#381022 28%,#1b0718 28%,#1b0718 75%,#682338 75%);
+}
+.eye-left{left:35%;rotate:10deg}
+.eye-right{left:54%;scale:-1 1;rotate:-7deg}
+.mouth{
+  top:58%;left:37%;width:28%;height:19%;transform:scaleY(.32);
+  clip-path:polygon(0 0,16% 0,16% 15%,80% 15%,80% 0,100% 0,100% 48%,91% 48%,91% 68%,78% 68%,78% 86%,63% 86%,63% 100%,32% 100%,32% 86%,16% 86%,16% 66%,8% 66%,8% 44%,0 44%);
+  background:linear-gradient(#250716 55%,#742239 55%,#a8424a 80%,#742239 80%);
+}
+.spark{position:absolute;left:3%;top:47%;font-size:22px;color:#ffdb70;text-shadow:0 0 10px orange;animation:shine 2s infinite;pointer-events:none}
+.spark:last-child{left:90%;top:57%;animation-delay:-.7s}
 @keyframes shine{0%,100%{opacity:.1;transform:translateY(6px)}50%{opacity:1;transform:translateY(-8px)}}
 output{position:absolute;bottom:13%;left:10%;width:80%;padding:18px;text-align:center;background:#1e1029f5;border:1px solid #fda554;opacity:0;pointer-events:none}
 .home section{position:absolute;bottom:5%;width:100%;text-align:center;text-shadow:0 3px 8px #160b23}
@@ -28,7 +43,7 @@ p{color:#efdbdc;font-size:18px;margin:6px 0 22px}
 .gold{background:linear-gradient(#ffdf92,#f7aa48);color:#391626!important;padding:12px 32px;border:2px solid #ffdf90;box-shadow:0 4px #a44729,0 6px #38132a;font:21px pixel}
 footer{font-size:14px;color:#ccb6c7;margin-top:18px;line-height:1.4}
 .playing{display:grid;grid-template-columns:40% 60%;background:radial-gradient(ellipse at top left,#4c1931,#1b1026 80%)}
-.playing .scene{border-right:2px solid #9a4d45;background-position:50% 36%}
+.playing .scene{border-right:2px solid #9a4d45}
 .playing section{padding:30px 8%;align-self:center;overflow:auto;max-height:100%}
 progress{width:100%;height:6px;margin:10px 0 32px;appearance:none}
 progress::-webkit-progress-bar,.bar{background:#493047}
@@ -54,9 +69,9 @@ i{display:block;height:100%;background:var(--c)}
 dialog{max-width:610px;color:#fff;background:#24132a;padding:28px;border:1px solid #d89554}
 dialog::backdrop{background:#100719bb}
 dialog p{font-size:16px;margin:12px 0}
-@media(max-height:690px){.playing section{padding:12px 6%}.home section{bottom:3%}h1{font-size:35px}.home .scene{background-position:50% 36%}.home #hat{top:36%}.result h2{margin-top:8px}.row{margin-bottom:6px}}
-@media(prefers-reduced-motion:reduce){#hat span{animation:none}}
-.home .scene{background-position:50% 36%}.home #hat{top:36%}
+@media(max-height:690px){.playing section{padding:12px 6%}.home section{bottom:3%}h1{font-size:35px}.result h2{margin-top:8px}.row{margin-bottom:6px}}
+@media(prefers-reduced-motion:reduce){.spark{animation:none}}
+
 #wizard{position:absolute;z-index:2;bottom:3%;left:2%;width:min(15%,21vh);padding:0;filter:drop-shadow(0 5px 9px #160b23)}
 #wizard img{display:block;width:100%}
 .home #wizard{left:auto;right:2%;bottom:4%;width:min(14%,22vh)}

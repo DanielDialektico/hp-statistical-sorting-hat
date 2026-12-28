@@ -6,17 +6,17 @@ Un proyecto de [Dialéktico](https://dialektico.com/) que reparte **18.501 perfi
 
 ## Juega en Windows
 
-**[Descargar Sombrero de Dialéktico 1.0.1 para Windows x64](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/download/v1.0.1/Sombrero-Dialektico-1.0.1-Windows-x64.exe)** · [Versión y huella SHA-256](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.0.1). Instalador sin firma digital.
+**[Descargar Sombrero de Dialéktico 1.0.2 para Windows x64](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/download/v1.0.2/Sombrero-Dialektico-1.0.2-Windows-x64.exe)** · [Versión y huella SHA-256](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.0.2). Instalador sin firma digital.
 
 ### Requisitos para jugar
 
 - **Windows 10 u 11 de 64 bits (x64)**. La aplicación se probó en Windows 11. [Compatibilidad de Electron con Windows](https://www.electronjs.org/blog/windows-7-to-8-1-deprecation-notice)
-- **Alrededor de 1 GB libre durante la instalación**. El archivo de descarga ocupa 125 MB y la aplicación incluye su entorno de ejecución. [Descarga publicada](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.0.1)
+- **Alrededor de 1 GB libre durante la instalación**. El archivo de descarga ocupa 125 MB y la aplicación incluye su entorno de ejecución. [Descarga publicada](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.0.2)
 - **Conexión a internet para descargar el instalador**. Una vez descargado, puedes instalar y jugar sin conexión. El instalador incluye todo lo necesario, con la calibración y los recursos gráficos.
 
-Abre el archivo `Sombrero-Dialektico-1.0.1-Windows-x64.exe` y sigue el asistente. Luego busca **Sombrero de Dialéktico** en el menú Inicio.
+Abre el archivo `Sombrero-Dialektico-1.0.2-Windows-x64.exe` y sigue el asistente. Al terminar, puedes abrir la aplicación desde el asistente o buscar **Sombrero de Dialéktico** en el menú Inicio.
 
-Pulsa el sombrero para empezar. Mmerf mago abre la guía en cualquier pantalla. Responde con el ratón o las teclas del 1 al 6. Toca el sombrero durante el cuestionario para recibir pistas y al final para cambiar de modelo. Puedes volver atrás y corregir respuestas. Al cerrar o empezar otra partida se descartan las respuestas. Funciona sin conexión. [Interfaz](app/ui.js)
+Pulsa el sombrero para empezar. Sus ojos y boca se animan al presentar cada pregunta y al mostrar el veredicto. Mmerf mago abre la guía en cualquier pantalla. Responde con el ratón o las teclas del 1 al 6. Toca el sombrero durante el cuestionario para recibir pistas y al final para cambiar de modelo. Puedes volver atrás y corregir respuestas. Al cerrar o empezar otra partida se descartan las respuestas. Funciona sin conexión. [Interfaz](app/ui.js)
 
 ![Resultados del perfil de ejemplo en la aplicación de Dialéktico](assets/app.png)
 

@@ -12,14 +12,48 @@ main.addEventListener('click',e=>{
   if(e.target.closest('#wizard')) $('info').click()
 })
 function scene(){
-  return '<div class="scene"><button id="hat" aria-label="Hablar con el sombrero"><span>✦</span><span>✧</span><span>✦</span></button><output aria-live="polite"></output></div>'
+  return `<div class="scene">
+    <div class="scene-art">
+      <button id="hat" aria-label="Hablar con el sombrero">
+        <span class="eye eye-left" aria-hidden="true"></span>
+        <span class="eye eye-right" aria-hidden="true"></span>
+        <span class="mouth" aria-hidden="true"></span>
+        <span class="spark" aria-hidden="true">✦</span>
+        <span class="spark" aria-hidden="true">✧</span>
+      </button>
+    </div>
+    <output aria-live="polite"></output>
+  </div>`
+}
+
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+reducedMotion.addEventListener('change', event => {
+  if (event.matches) animateHat(0)
+})
+
+function animateHat(duration) {
+  document.querySelectorAll('#hat .eye, #hat .mouth').forEach(feature => {
+    feature.getAnimations().forEach(animation => animation.cancel())
+    if (reducedMotion.matches || !duration) return
+    const poses = feature.classList.contains('eye')
+      ? ['scaleY(1)', 'scaleY(.28)', 'scaleY(1.22)', 'translateY(1px)', 'scaleY(1)']
+      : ['scaleY(.32)', 'scaleY(1)', 'scaleY(.46)', 'scaleY(.85)', 'scaleY(.32)']
+    feature.animate(poses.map(transform => ({transform})), {
+      duration: duration / 3, iterations: 3, easing: 'steps(2, end)'
+    })
+  })
 }
 function magic(){
   $('hat').onclick=()=>{
     const out = main.querySelector('output')
+    animateHat(1000)
     out.textContent=hints[hint++%hints.length]
     out.getAnimations().forEach(a=>a.cancel())
-    out.animate([{opacity:1},{opacity:1,offset:.85},{opacity:0}],3200)
+    if (reducedMotion.matches) {
+      out.animate([{opacity:1},{opacity:1}],3200)
+    } else {
+      out.animate([{opacity:1},{opacity:1,offset:.85},{opacity:0}],3200)
+    }
   }
 }
 function home(){
@@ -42,6 +76,7 @@ function draw(){
   $('back').textContent=index?'← Anterior':'← Inicio'
   main.querySelector('progress').value=index+1
   $('text').textContent=questions[index]
+  animateHat(920)
   for(const b of $('choices').children) b.setAttribute('aria-pressed', +b.value===answers[index])
 }
 function pick(n){
@@ -70,6 +105,7 @@ function results(){
       '<footer>Gana la z más alta. Los percentiles comparan cada casa con 18.501 perfiles. Son orientativos y no expresan probabilidades.</footer>'
   }
   main.innerHTML=wizard()+scene()+'<section><small>COMPARA LOS MODELOS</small><nav>'+Object.keys(reference.models).map(m=>'<button aria-pressed="'+(m===model)+'">'+m+'</button>').join('')+'</nav><footer>'+titles[model]+'</footer>'+body+'<div class="actions"><button id="edit">← Revisar</button><button id="reset" class="gold">Nueva partida</button></div></section>'
+  animateHat(1500)
   for(const b of main.querySelectorAll('nav button')) b.onclick=()=>{model=b.textContent;results();main.querySelector('nav [aria-pressed=true]').focus()}
   $('hat').onclick=()=>{const names=Object.keys(reference.models);model=names[(names.indexOf(model)+1)%names.length];results()}
   $('edit').onclick=()=>{index=56;quiz()}
