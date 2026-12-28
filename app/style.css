@@ -1,0 +1,59 @@
+@font-face{font-family:pixel;src:url(pixelify-sans-latin-700-normal.woff2)}
+@font-face{font-family:cinzel;src:url(cinzel-latin-700-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;color:#fff1d4;background:#160e20;font:16px 'Segoe UI',sans-serif}
+header,.line,.actions{display:flex;align-items:center;justify-content:space-between}
+header{height:58px;padding:0 4%;background:#170d20;border-bottom:1px solid #814154}
+strong{font:26px pixel;color:#ffc566}
+button{cursor:pointer;background:transparent;border:none;color:#edd8d0;font:600 15px 'Segoe UI';padding:10px}
+button:hover,button:focus-visible{color:#ffdb7f;filter:brightness(1.15)}
+button:focus-visible{outline:2px solid #fff}
+main{height:calc(100vh - 58px);position:relative}
+.scene{position:relative;background:url(../assets/portada.png) center top/cover;height:100%;overflow:hidden}
+.home .scene{height:70%}
+.home .scene:after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#160e20);pointer-events:none}
+#hat{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);height:37%;aspect-ratio:1.55}
+.home #hat{top:max(36%,10vw)}
+#hat span{position:absolute;left:0;top:45%;font-size:26px;color:#ffdb70;text-shadow:0 0 10px orange;animation:shine 2s infinite}
+#hat span+span{left:74%;top:18%;animation-delay:-.7s}
+#hat span:last-child{left:91%;top:70%;animation-delay:-1.3s}
+#hat:hover{background:radial-gradient(ellipse,#ffad523d,transparent 70%)}
+#hat:hover span{font-size:38px}
+@keyframes shine{0%,100%{opacity:.1;transform:translateY(6px)}50%{opacity:1;transform:translateY(-8px)}}
+output{position:absolute;bottom:13%;left:10%;width:80%;padding:18px;text-align:center;background:#1e1029f5;border:1px solid #fda554;opacity:0;pointer-events:none}
+.home section{position:absolute;bottom:5%;width:100%;text-align:center;text-shadow:0 3px 8px #160b23}
+small{color:#ffca73;letter-spacing:2px;font:bold 14px monospace}
+h1,h2{font:clamp(31px,4.2vw,67px) cinzel;margin:6px 0;color:#ffe2a3;line-height:1.24}
+p{color:#efdbdc;font-size:18px;margin:6px 0 22px}
+.gold{background:linear-gradient(#ffdf92,#f7aa48);color:#391626!important;padding:12px 32px;border:2px solid #ffdf90;box-shadow:0 4px #a44729,0 6px #38132a;font:21px pixel}
+footer{font-size:14px;color:#ccb6c7;margin-top:18px;line-height:1.4}
+.playing{display:grid;grid-template-columns:40% 60%;background:radial-gradient(ellipse at top left,#4c1931,#1b1026 80%)}
+.playing .scene{border-right:2px solid #9a4d45;background-position:50% 36%}
+.playing section{padding:30px 8%;align-self:center;overflow:auto;max-height:100%}
+progress{width:100%;height:6px;margin:10px 0 32px;appearance:none}
+progress::-webkit-progress-bar,.bar{background:#493047}
+progress::-webkit-progress-value{background:#ffba59}
+.playing h2{font:600 clamp(22px,2.4vw,32px)/1.3 'Segoe UI';min-height:4em;margin-bottom:18px}
+#choices,nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#choices button,nav button{background:#341d35;border:1px solid #764151;padding:13px 0;border-radius:5px}
+#choices b{display:block;color:#ffd47a;font:27px pixel}
+#choices button:hover,nav button:hover{background:#542038;border-color:#ef9762}
+button[aria-pressed=true]{border-color:gold!important;box-shadow:inset 0 0 0 2px #ffc86c;color:#ffdb84}
+nav{margin-top:12px}
+.result h2,dialog h2{font:32px cinzel;min-height:0;margin:15px 0 5px}
+.result footer{margin-top:10px}
+.near{color:#ffcd85;margin-top:6px}
+.legend{margin:18px 0 8px;font:12px monospace;color:#e8bfa7}
+.row{margin-bottom:10px}
+.row b{color:var(--c)}
+em{font:14px monospace;color:#cbb6c8;margin-left:8px}
+.bar{height:7px;margin-top:5px}
+i{display:block;height:100%;background:var(--c)}
+.actions{margin-top:18px}
+.actions .gold{font-size:17px;padding:9px 16px}
+dialog{max-width:610px;color:#fff;background:#24132a;padding:28px;border:1px solid #d89554}
+dialog::backdrop{background:#100719bb}
+dialog p{font-size:16px;margin:12px 0}
+@media(max-height:690px){.playing section{padding:12px 6%}.home section{bottom:3%}h1{font-size:35px}.home .scene{background-position:50% 36%}.home #hat{top:36%}.result h2{margin-top:8px}.row{margin-bottom:6px}}
+@media(prefers-reduced-motion:reduce){#hat span{animation:none}}
+.home .scene{background-position:50% 36%}.home #hat{top:36%}

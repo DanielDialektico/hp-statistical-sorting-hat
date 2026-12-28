@@ -4,6 +4,38 @@
 
 Un proyecto de [Dialéktico](https://dialektico.com/) que reparte **18.501 perfiles adultos** entre las cuatro casas de Hogwarts a partir de sus valores personales. Las descripciones literarias fijan qué premia cada casa. Las respuestas a un mismo cuestionario de 57 ítems permiten calcular y comparar cuatro afinidades. [Casas de Hogwarts](https://www.harrypotter.com/features/hogwarts-house-meanings) · [Metodología](investigacion/01-metodologia.md)
 
+## Juega en Windows
+
+**[Descargar Sombrero de Dialéktico 1.0.0 para Windows x64](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/download/v1.0.0/Sombrero-Dialektico-1.0.0-Windows-x64.exe)** · [Versión y huella SHA-256](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.0.0). Instalador sin firma digital.
+
+Pulsa el sombrero para empezar. Responde con el ratón o las teclas del 1 al 6. Toca el sombrero durante el cuestionario para recibir pistas y al final para cambiar de modelo. Puedes volver atrás y corregir respuestas. Al cerrar o empezar otra partida se descartan las respuestas. Funciona sin conexión. [Interfaz](app/ui.js)
+
+![Resultados del perfil de ejemplo en la aplicación de Dialéktico](assets/app.png)
+
+Las [57 frases en español](app/questions.js) son una creación divulgativa de Dialéktico inspirada en los valores de Schwartz. La referencia procede del PVQ-RR original. El cambio de enunciados y de formato de respuesta limita la comparación. Los percentiles son orientativos y la adaptación carece de validación psicométrica. [Muestras y límites](investigacion/02-fuentes-y-datos.md)
+
+| Modelo | Cómo combina las prioridades dentro de cada casa |
+| --- | --- |
+| Literario | Media con los [pesos de la investigación](investigacion/01-metodologia.md). |
+| Equilibrado | Media simple. Todos los valores de una casa pesan igual. [Cálculo](app/score.js) |
+| Mínimo | Toma la prioridad más baja. Permite explorar qué ocurre si un valor muy alto no puede compensar otro bajo. [Cálculo](app/score.js) |
+
+Son tres reglas de puntuación. Cada una tiene su propia distribución de referencia por casa sobre los mismos 18.501 perfiles. El orden se basa en la puntuación estandarizada z. Cada barra indica un percentil independiente. [Calibración](calibrar_app.py) · [Puntuaciones](app/score.js)
+
+### Ejecutar y compilar
+
+Con Node.js 24 y npm, ejecuta desde la raíz del repositorio en Windows. La calibración agregada está incluida. Para regenerarla con los datos de origen usa `python calibrar_app.py datos`. [Configuración](package.json)
+
+```powershell
+npm ci
+node node_modules/electron/install.js
+npm start
+npx electron tests/ui.cjs
+npm run installer
+```
+
+El instalador aparece en `dist/`. Incluye las tipografías [Cinzel](app/LICENSE-cinzel.txt) y [Pixelify Sans](app/LICENSE-pixelify-sans.txt).
+
 ## Qué obtuvo el Sombrero
 
 | Casa | Prioridades que pesan en la regla | Perfiles |
@@ -92,3 +124,4 @@ La primera cohorte representa el 84,1 % del total. Al dar el mismo peso a las cu
 Ciencia de datos e inteligencia artificial en español, con proyectos que parten de una pregunta y muestran el código y la evidencia. [Sitio de Dialéktico](https://dialektico.com/) · [Sobre Daniel y Dialéktico](https://dialektico.com/sobre-mi/) · [Curso de machine learning](https://dialektico.com/cursoml/) · [Canal de YouTube](https://www.youtube.com/@Dial%C3%A9ktico-dan)
 
 Las ilustraciones originales usan el pixel art y la paleta oscura, granate y dorada de Dialéktico como referencia. [Créditos visuales](investigacion/04-visuales.md)
+

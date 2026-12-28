@@ -1,0 +1,41 @@
+{
+  "name": "sombrero-dialektico",
+  "version": "1.0.0",
+  "author": "Dialéktico",
+  "description": "El Sombrero de valores de Dialéktico",
+  "private": true,
+  "main": "app/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "installer": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "@fontsource/pixelify-sans": "5",
+    "@fontsource/cinzel": "5"
+  },
+  "build": {
+    "appId": "com.dialektico.sombrero",
+    "productName": "Sombrero de Dialéktico",
+    "files": [
+      "app/**",
+      "assets/portada.png",
+      "assets/afinidades-cercanas.png"
+    ],
+    "win": {
+      "icon": "app/icon.ico",
+      "artifactName": "Sombrero-Dialektico-${version}-Windows-x64.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "runAfterFinish": false,
+      "installerLanguages": [
+        "es"
+      ],
+      "language": "3082"
+    }
+  }
+}

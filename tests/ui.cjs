@@ -1,0 +1,37 @@
+const {app,BrowserWindow}=require('electron')
+const assert=require('node:assert/strict')
+const path=require('node:path')
+const fs=require('node:fs')
+app.whenReady().then(async()=>{
+  const win=new BrowserWindow({show:false,webPreferences:{backgroundThrottling:false},width:1100,height:800})
+  win.removeMenu()
+  await win.loadFile(path.resolve(process.argv[2] || 'app/index.html'))
+  const js=s=>win.webContents.executeJavaScript(s)
+  const capture=async name=>{
+    await js('document.fonts.ready.then(()=>true)')
+    await new Promise(resolve=>setTimeout(resolve,650))
+    await win.webContents.capturePage();await new Promise(resolve=>setTimeout(resolve,250));fs.mkdirSync('dist',{recursive:true})
+    fs.writeFileSync('dist/'+name+'.png',(await win.webContents.capturePage()).toPNG())
+  }
+  await capture('home')
+  await js("$('hat').click()")
+  assert.equal(await js('questions.length'),57)
+  await js("$('choices').children[0].click();$('back').click()")
+  await capture('quiz')
+  const input=require('../ejemplos/dos-casas.json')
+  await js(JSON.stringify(input)+".forEach(n=>$('choices').children[n-1].click())")
+  assert.equal(await js('main.querySelector("h2").textContent'),'Ravenclaw')
+  assert.deepEqual(await js("Array.from(main.querySelectorAll('.row b'),x=>x.textContent)"),['63,3','58,4','49,8','15,0'])
+  await capture('result')
+  for(const expected of ['Equilibrado','Mínimo','Literario']){
+    assert.equal(await js("$('hat').click();model"),expected)
+    assert.equal(await js("main.querySelectorAll('.row').length"),4)
+  }
+  await js("$('edit').click();pick(5);$('reset').click();$('start').click();questions.forEach(()=>pick(3))")
+  assert.equal(await js('main.querySelector("h2").textContent'),'Sin casa definida')
+  console.log('UI OK')
+  app.exit(0)
+}).catch(error=>{console.error(error);app.exit(1)})
+
+
+
