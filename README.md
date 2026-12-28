@@ -48,7 +48,7 @@ cd hp-statistical-sorting-hat
 python -X utf8 sombrero.py --perfil ejemplos/dos-casas.json --calibracion resultados/analisis.json
 ```
 
-El ejemplo es ficticio. El JSON de entrada contiene 57 enteros de 1 a 6 en el orden del cuestionario. El comando usa la calibración incluida y devuelve las cuatro afinidades, la casa, el margen y las prioridades de las candidatas. [Versiones del cuestionario en español](https://scholarworks.gvsu.edu/orpc/vol2/iss2/9/) · [Ejemplo de entrada](ejemplos/dos-casas.json)
+El ejemplo es ficticio. El JSON de entrada contiene 57 enteros de 1 a 6 en el orden del cuestionario. El comando devuelve la casa asignada, las cuatro afinidades, su margen y el **nivel de afinidad de 0 a 100 por casa**. Un nivel de 63,3 en Ravenclaw sitúa esa afinidad en el percentil 63,3 de la muestra de referencia para Ravenclaw. Cada casa tiene su propia distribución. [Cómo leer el nivel](investigacion/03-resultados.md#nivel-de-afinidad-por-casa) · [Versiones del cuestionario en español](https://scholarworks.gvsu.edu/orpc/vol2/iss2/9/) · [Ejemplo de entrada](ejemplos/dos-casas.json)
 
 ```bash
 # Descargar los CSV de origen y repetir el análisis.

@@ -1,10 +1,14 @@
 import csv
 from io import StringIO
+import json
 from pathlib import Path
 import unittest
 
 from fuentes import ANGLIM_ITEMS, MIFSUD_ITEMS, read_anglim_controls, read_jakob, read_mifsud
-from sombrero import HOUSE_WEIGHTS, VALUE_ITEMS, assess, calibrate, read_norms, value_profile
+from sombrero import (
+    HOUSE_WEIGHTS, VALUE_ITEMS, affinity_percentiles, assess, calibrate,
+    read_calibration, read_norms, value_profile,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,6 +81,18 @@ class ScoringTest(unittest.TestCase):
         data = [{"v": 0}, {"v": 4}]
         self.assertEqual(calibrate(data, {"casa": {"v": 1}})["casa"], (2, 2))
         self.assertAlmostEqual(calibrate(data, {"casa": {"v": 1}}, [1, 3])["casa"][0], 3)
+
+    def test_affinity_percentile_handles_ties_and_outside_range(self):
+        frequencies = {"casa": {"-1.0": 1, "-0.0": 2, "1.0": 1}}
+        for score, level in [(-2.0, 0.0), (0.0, 50.0), (0.5, 75.0), (2.0, 100.0)]:
+            self.assertEqual(affinity_percentiles({"casa": score}, frequencies), {"casa": level})
+
+    def test_published_percentiles_cover_the_reference_sample(self):
+        result_file = ROOT / "resultados" / "analisis.json"
+        count = json.loads(result_file.read_text(encoding="utf-8"))["total"]["perfiles"]
+        _, frequencies = read_calibration(result_file)
+        for counts in frequencies.values():
+            self.assertEqual(sum(counts.values()), count)
 
 
 if __name__ == "__main__":

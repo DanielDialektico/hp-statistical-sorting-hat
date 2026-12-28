@@ -29,6 +29,19 @@ Con un umbral de **0,20** unidades de afinidad estandarizada, **3.968 perfiles (
 
 El [ejemplo ficticio](../ejemplos/dos-casas.json) da **+0,32 a Ravenclaw** y **+0,23 a Hufflepuff**. En el ejemplo, la persona da importancia a pensar de forma independiente, cuidar a los suyos y tratar con justicia. El programa elige Ravenclaw y devuelve Hufflepuff como una opción cercana. ([Ejecutable](../sombrero.py), [calibración publicada](../resultados/analisis.json))
 
+## Nivel de afinidad por casa
+
+La escala de **0 a 100** sitúa a cada persona respecto de los **18.501 perfiles de referencia**. En el ejemplo, 63,3 en Ravenclaw significa que su afinidad con Ravenclaw está por encima de aproximadamente 63 de cada 100 perfiles de referencia para esa casa. El cálculo da medio peso a las afinidades iguales. Los cuatro niveles describen posiciones en cuatro distribuciones. ([Método de cálculo](01-metodologia.md#cálculo-paso-a-paso), [distribuciones agregadas](../resultados/analisis.json))
+
+| Casa | Nivel de afinidad del ejemplo | Afinidad estandarizada |
+| --- | ---: | ---: |
+| Ravenclaw | 63,3 / 100 | +0,32 |
+| Hufflepuff | 58,4 / 100 | +0,23 |
+| Gryffindor | 49,8 / 100 | −0,02 |
+| Slytherin | 15,0 / 100 | −1,00 |
+
+*Cálculo para el [perfil ficticio](../ejemplos/dos-casas.json) con la [calibración publicada](../resultados/analisis.json). La diferencia entre las dos afinidades estandarizadas más altas es 0,096, por debajo del umbral de 0,20.*
+
 ## Cuánto dependen las casas de las reglas elegidas
 
 | Comprobación | Qué se cambia | Cuántas personas conservan su casa |

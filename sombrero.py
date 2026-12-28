@@ -91,6 +91,28 @@ def assignments(profiles, weights, norms):
     return [assess(profile, weights, norms) for profile in profiles]
 
 
+def affinity_frequencies(scored):
+    frequencies = {house: Counter() for house in HOUSE_WEIGHTS}
+    for result in scored:
+        for house, score in result["afinidades"].items():
+            frequencies[house][round(score, 10)] += 1
+    return {
+        house: {str(score): count for score, count in sorted(counts.items())}
+        for house, counts in frequencies.items()
+    }
+
+
+def affinity_percentiles(scores, frequencies):
+    levels = {}
+    for house, score in scores.items():
+        rounded = round(score, 10)
+        counts = frequencies[house]
+        below = sum(count for mark, count in counts.items() if float(mark) < rounded)
+        tied = sum(count for mark, count in counts.items() if float(mark) == rounded)
+        levels[house] = round(100 * (below + tied / 2) / sum(counts.values()), 1)
+    return levels
+
+
 def assignment_summary(scored):
     counts = Counter(result["casa"] for result in scored)
     close = Counter(tuple(sorted(result["candidatas"][:2])) for result in scored if result["margen"] < CLOSE_MARGIN)
@@ -159,12 +181,13 @@ def report(cohorts, audits, overlap, norms):
         "con_peso_igual_por_fuente": assignment_summary(equal),
         "diferencias_de_valores": characteristic_values,
         "calibracion": norms,
+        "frecuencias_afinidad": affinity_frequencies(main),
         "pesos": HOUSE_WEIGHTS,
         "umbral_cercania": CLOSE_MARGIN,
     }
 
 
-def read_norms(path):
+def read_calibration(path):
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     norms = data.get("calibracion") if isinstance(data, dict) else None
     if not isinstance(norms, dict) or set(norms) != set(HOUSE_WEIGHTS):
@@ -174,7 +197,21 @@ def read_norms(path):
             type(value) not in (int, float) or not math.isfinite(value) for value in pair
         ) or pair[1] <= 0:
             raise ValueError("Cada casa necesita una media finita y una desviación estándar positiva.")
-    return norms
+    frequencies = data.get("frecuencias_afinidad")
+    if frequencies is not None:
+        if not isinstance(frequencies, dict) or set(frequencies) != set(HOUSE_WEIGHTS):
+            raise ValueError("La distribución de afinidades debe incluir las cuatro casas.")
+        for counts in frequencies.values():
+            if not isinstance(counts, dict) or not counts or any(
+                not math.isfinite(float(score)) or type(count) is not int or count <= 0
+                for score, count in counts.items()
+            ):
+                raise ValueError("Las afinidades de referencia deben tener puntuaciones finitas y recuentos positivos.")
+    return norms, frequencies
+
+
+def read_norms(path):
+    return read_calibration(path)[0]
 
 
 def main():
@@ -190,11 +227,15 @@ def main():
     if len(args.fuentes) != len(set(args.fuentes)):
         parser.error("Cada fuente puede seleccionarse una vez.")
     try:
+        frequencies = None
         if args.calibracion:
-            norms = read_norms(args.calibracion)
+            norms, frequencies = read_calibration(args.calibracion)
         else:
             cohorts, audits, overlap = reference_data(args.fuentes, args.datos)
-            norms = calibrate([profile for study in cohorts.values() for profile in study], HOUSE_WEIGHTS)
+            profiles = [profile for study in cohorts.values() for profile in study]
+            norms = calibrate(profiles, HOUSE_WEIGHTS)
+            if args.perfil:
+                frequencies = affinity_frequencies(assignments(profiles, HOUSE_WEIGHTS, norms))
 
         if args.perfil:
             answers = json.loads(args.perfil.read_text(encoding="utf-8-sig"))
@@ -202,6 +243,8 @@ def main():
                 raise ValueError("El perfil debe ser una lista JSON de respuestas.")
             profile = value_profile(answers)
             output = assess(profile, HOUSE_WEIGHTS, norms)
+            if frequencies is not None and "afinidades" in output:
+                output["percentiles_afinidad"] = affinity_percentiles(output["afinidades"], frequencies)
             if output.get("candidatas"):
                 output["prioridades_por_casa_candidata"] = {
                     house: {value: profile[value] for value in HOUSE_WEIGHTS[house]}

@@ -22,12 +22,14 @@ Justicia e igualdad cuenta en Gryffindor y Hufflepuff. En Gryffindor acompaña a
 3. **Combinar.** Para cada casa (h), se multiplica cada valor centrado por su peso (w) y se suman los productos. Los pesos de cada casa suman uno. Por ejemplo, Gryffindor toma la mitad de búsqueda de desafíos y un cuarto de cada una de las otras dos prioridades. ([Implementación de los perfiles](../sombrero.py))
 4. **Calibrar.** Para cada casa, se calcula la media y la desviación estándar poblacional de la afinidad bruta en las 18.501 personas. Se estandariza cada resultado con esos dos parámetros. Así una puntuación de +1 significa una desviación estándar por encima de la media de esa casa. La calibración principal da un voto a cada fila. ([Resultado y parámetros](../resultados/analisis.json))
 5. **Asignar.** Gana la casa con la puntuación estandarizada más alta. Si su ventaja sobre la segunda queda por debajo de **0,20**, el programa muestra las candidatas cercanas. Un empate numérico exacto deja la asignación abierta. El umbral es una convención de presentación y las puntuaciones conservan unidades de afinidad estandarizada. ([Implementación](../sombrero.py))
+6. **Mostrar el nivel.** Para cada casa, se calcula el percentil empírico de su afinidad en la referencia. El cálculo cuenta las afinidades inferiores más la mitad de las iguales, divide por el total de perfiles y expresa el resultado de 0 a 100. Las claves de las frecuencias se redondean a diez decimales para comparar empates numéricos y el nivel se muestra con un decimal. El percentil indica la posición de la persona en la distribución de esa casa. La decisión y su margen usan las afinidades estandarizadas del paso anterior. ([Ejemplo](03-resultados.md#nivel-de-afinidad-por-casa), [implementación](../sombrero.py), [frecuencias publicadas](../resultados/analisis.json))
 
 ```text
 prioridad(persona, valor) = media(3 ítems del valor) − media(57 ítems de la persona)
 afinidad_bruta(persona, casa) = suma(peso_del_valor × prioridad)
 afinidad(persona, casa) = (afinidad_bruta − media_de_la_casa) / desviación_de_la_casa
 margen(persona) = mayor afinidad − segunda mayor afinidad
+nivel(persona, casa) = 100 × (número de afinidades inferiores + 0,5 × número de afinidades iguales) / tamaño de la referencia
 ```
 
 ## Qué se comprobó
