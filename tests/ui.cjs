@@ -13,6 +13,7 @@ app.whenReady().then(async()=>{
     await win.webContents.capturePage();await new Promise(resolve=>setTimeout(resolve,250));fs.mkdirSync('dist',{recursive:true})
     fs.writeFileSync('dist/'+name+'.png',(await win.webContents.capturePage()).toPNG())
   }
+  assert.ok(await js("document.querySelector('header img').naturalWidth > 0"))
   await capture('home')
   await js("$('hat').click()")
   assert.equal(await js('questions.length'),57)

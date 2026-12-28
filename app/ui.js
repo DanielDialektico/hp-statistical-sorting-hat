@@ -5,6 +5,12 @@ const labels = ['Nada','Muy poco','Poco','Bastante','Mucho','Muchísimo']
 const hints = ['Piensa en lo que harías si nadie te viera.', 'Aquí no hay respuestas correctas.', 'Puedes usar las teclas del 1 al 6.', 'La primera intuición también cuenta.']
 const colors = {Gryffindor:'#ff7462', Ravenclaw:'#75cefb', Hufflepuff:'#ffcd59', Slytherin:'#75dfaa'}
 let answers, index, model='Literario', hint=0
+function wizard(){
+  return '<button id="wizard" title="Mmerf explica cómo funciona" aria-label="Mmerf explica cómo funciona"><img src="mmerf_mago.png" alt="Mmerf mago"></button>'
+}
+main.addEventListener('click',e=>{
+  if(e.target.closest('#wizard')) $('info').click()
+})
 function scene(){
   return '<div class="scene"><button id="hat" aria-label="Hablar con el sombrero"><span>✦</span><span>✧</span><span>✦</span></button><output aria-live="polite"></output></div>'
 }
@@ -17,20 +23,21 @@ function magic(){
   }
 }
 function home(){
-  answers=[]; index=0
+  answers=[]; index=0; model='Literario'; hint=0
   main.className='home'
-  main.innerHTML=scene()+'<section><small>✦ &nbsp; CUATRO CASAS &nbsp; ✦</small><h1>El Sombrero Seleccionador</h1><p>¿Qué casa refleja mejor tus valores?</p><button class="gold" id="start">Comenzar &nbsp; →</button><footer>57 preguntas &nbsp; · &nbsp; 3 modelos &nbsp; · &nbsp; Sin conexión</footer></section>'
+  main.innerHTML=wizard()+scene()+'<section><small>✦ &nbsp; CUATRO CASAS &nbsp; ✦</small><h1>El Sombrero Seleccionador</h1><p>¿Qué casa refleja mejor tus valores?</p><button class="gold" id="start">Comenzar &nbsp; →</button><footer>57 preguntas &nbsp; · &nbsp; 3 modelos &nbsp; · &nbsp; Sin conexión</footer></section>'
   $('hat').onclick=$('start').onclick=quiz
 }
 function quiz(){
   main.className='playing'
-  main.innerHTML=scene()+'<section><div class="line"><small id="counter"></small><button id="back">← Anterior</button></div><progress max="57"></progress><p>¿Cuánto te importa…?</p><h2 aria-live="polite" id="text"></h2><div id="choices">'+labels.map((l,i)=>'<button value="'+(i+1)+'"><b>'+(i+1)+'</b>'+l+'</button>').join('')+'</div><footer>Elige una opción o pulsa una tecla del 1 al 6.</footer></section>'
+  main.innerHTML=wizard()+scene()+'<section><div class="line"><small id="counter"></small><button id="back">← Anterior</button></div><progress max="57"></progress><p>¿Cuánto te importa…?</p><h2 aria-live="polite" id="text"></h2><div id="choices">'+labels.map((l,i)=>'<button value="'+(i+1)+'"><b>'+(i+1)+'</b>'+l+'</button>').join('')+'</div><footer>Elige una opción o pulsa una tecla del 1 al 6.</footer></section>'
   magic()
   $('back').onclick=()=>{if(index>0){index--;draw()}else home()}
-  for(const b of $('choices').children) b.onclick=e=>{if(e.detail<2) pick(+b.value)}
+  for(const b of $('choices').children) b.onclick=e=>{pick(+b.value)}
   draw()
 }
 function draw(){
+  if(answers.length===57) main.querySelector('footer').textContent='Elige una respuesta para actualizar tus resultados.'
   $('counter').textContent='PREGUNTA '+String(index+1).padStart(2,'0')+' / 57'
   $('back').textContent=index?'← Anterior':'← Inicio'
   main.querySelector('progress').value=index+1
@@ -39,7 +46,7 @@ function draw(){
 }
 function pick(n){
   answers[index++]=n
-  if(index===57) results()
+  if(index===57 || answers.length===57) results()
   else draw()
 }
 document.addEventListener('keydown',e=>{
@@ -62,7 +69,7 @@ function results(){
       rows.map(r=>'<div class="row" style="--c:'+colors[r.house]+'"><div class="line"><span>'+r.house+' <em>'+fmt(r.z,2)+'</em></span><b>'+fmt(r.level)+'</b></div><div class="bar"><i style="width:'+r.level+'%"></i></div></div>').join('')+
       '<footer>Gana la z más alta. Los percentiles comparan cada casa con 18.501 perfiles. Son orientativos y no expresan probabilidades.</footer>'
   }
-  main.innerHTML=scene()+'<section><small>COMPARA LOS MODELOS</small><nav>'+Object.keys(reference.models).map(m=>'<button aria-pressed="'+(m===model)+'">'+m+'</button>').join('')+'</nav><footer>'+titles[model]+'</footer>'+body+'<div class="actions"><button id="edit">← Revisar</button><button id="reset" class="gold">Nueva partida</button></div></section>'
+  main.innerHTML=wizard()+scene()+'<section><small>COMPARA LOS MODELOS</small><nav>'+Object.keys(reference.models).map(m=>'<button aria-pressed="'+(m===model)+'">'+m+'</button>').join('')+'</nav><footer>'+titles[model]+'</footer>'+body+'<div class="actions"><button id="edit">← Revisar</button><button id="reset" class="gold">Nueva partida</button></div></section>'
   for(const b of main.querySelectorAll('nav button')) b.onclick=()=>{model=b.textContent;results();main.querySelector('nav [aria-pressed=true]').focus()}
   $('hat').onclick=()=>{const names=Object.keys(reference.models);model=names[(names.indexOf(model)+1)%names.length];results()}
   $('edit').onclick=()=>{index=56;quiz()}

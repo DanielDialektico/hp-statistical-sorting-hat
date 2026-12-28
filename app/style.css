@@ -4,7 +4,7 @@
 body{margin:0;color:#fff1d4;background:#160e20;font:16px 'Segoe UI',sans-serif}
 header,.line,.actions{display:flex;align-items:center;justify-content:space-between}
 header{height:58px;padding:0 4%;background:#170d20;border-bottom:1px solid #814154}
-strong{font:26px pixel;color:#ffc566}
+header img{display:block;height:auto;margin-top:4px}
 button{cursor:pointer;background:transparent;border:none;color:#edd8d0;font:600 15px 'Segoe UI';padding:10px}
 button:hover,button:focus-visible{color:#ffdb7f;filter:brightness(1.15)}
 button:focus-visible{outline:2px solid #fff}
@@ -57,3 +57,10 @@ dialog p{font-size:16px;margin:12px 0}
 @media(max-height:690px){.playing section{padding:12px 6%}.home section{bottom:3%}h1{font-size:35px}.home .scene{background-position:50% 36%}.home #hat{top:36%}.result h2{margin-top:8px}.row{margin-bottom:6px}}
 @media(prefers-reduced-motion:reduce){#hat span{animation:none}}
 .home .scene{background-position:50% 36%}.home #hat{top:36%}
+#wizard{position:absolute;z-index:2;bottom:3%;left:2%;width:min(15%,21vh);padding:0;filter:drop-shadow(0 5px 9px #160b23)}
+#wizard img{display:block;width:100%}
+.home #wizard{left:auto;right:2%;bottom:4%;width:min(14%,22vh)}
+#wizard:hover,#wizard:focus-visible{transform:translateY(-5px);filter:drop-shadow(0 0 9px #ffbf65aa)}
+.playing output{bottom:29%}
+.home h1{font-size:min(4.1vw,7vh)}
+@media(max-aspect-ratio: 6/5){.home #wizard{bottom:34%}}

@@ -6,9 +6,9 @@ Un proyecto de [Dialéktico](https://dialektico.com/) que reparte **18.501 perfi
 
 ## Juega en Windows
 
-**[Descargar Sombrero de Dialéktico 1.0.0 para Windows x64](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/download/v1.0.0/Sombrero-Dialektico-1.0.0-Windows-x64.exe)** · [Versión y huella SHA-256](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.0.0). Instalador sin firma digital.
+**[Descargar Sombrero de Dialéktico 1.0.1 para Windows x64](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/download/v1.0.1/Sombrero-Dialektico-1.0.1-Windows-x64.exe)** · [Versión y huella SHA-256](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.0.1). Instalador sin firma digital.
 
-Pulsa el sombrero para empezar. Responde con el ratón o las teclas del 1 al 6. Toca el sombrero durante el cuestionario para recibir pistas y al final para cambiar de modelo. Puedes volver atrás y corregir respuestas. Al cerrar o empezar otra partida se descartan las respuestas. Funciona sin conexión. [Interfaz](app/ui.js)
+Pulsa el sombrero para empezar. Mmerf mago abre la guía en cualquier pantalla. Responde con el ratón o las teclas del 1 al 6. Toca el sombrero durante el cuestionario para recibir pistas y al final para cambiar de modelo. Puedes volver atrás y corregir respuestas. Al cerrar o empezar otra partida se descartan las respuestas. Funciona sin conexión. [Interfaz](app/ui.js)
 
 ![Resultados del perfil de ejemplo en la aplicación de Dialéktico](assets/app.png)
 
@@ -31,6 +31,7 @@ npm ci
 node node_modules/electron/install.js
 npm start
 npx electron tests/ui.cjs
+npx electron tests/recorrido.cjs
 npm run installer
 ```
 
