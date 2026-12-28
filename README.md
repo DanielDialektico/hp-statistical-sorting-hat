@@ -8,6 +8,14 @@ Un proyecto de [Dialéktico](https://dialektico.com/) que reparte **18.501 perfi
 
 **[Descargar Sombrero de Dialéktico 1.0.1 para Windows x64](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/download/v1.0.1/Sombrero-Dialektico-1.0.1-Windows-x64.exe)** · [Versión y huella SHA-256](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.0.1). Instalador sin firma digital.
 
+### Requisitos para jugar
+
+- **Windows 10 u 11 de 64 bits (x64)**. La aplicación se probó en Windows 11. [Compatibilidad de Electron con Windows](https://www.electronjs.org/blog/windows-7-to-8-1-deprecation-notice)
+- **Alrededor de 1 GB libre durante la instalación**. El archivo de descarga ocupa 125 MB y la aplicación incluye su entorno de ejecución. [Descarga publicada](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.0.1)
+- **Conexión a internet para descargar el instalador**. Una vez descargado, puedes instalar y jugar sin conexión. El instalador incluye todo lo necesario, con la calibración y los recursos gráficos.
+
+Abre el archivo `Sombrero-Dialektico-1.0.1-Windows-x64.exe` y sigue el asistente. Luego busca **Sombrero de Dialéktico** en el menú Inicio.
+
 Pulsa el sombrero para empezar. Mmerf mago abre la guía en cualquier pantalla. Responde con el ratón o las teclas del 1 al 6. Toca el sombrero durante el cuestionario para recibir pistas y al final para cambiar de modelo. Puedes volver atrás y corregir respuestas. Al cerrar o empezar otra partida se descartan las respuestas. Funciona sin conexión. [Interfaz](app/ui.js)
 
 ![Resultados del perfil de ejemplo en la aplicación de Dialéktico](assets/app.png)
@@ -22,20 +30,28 @@ Las [57 frases en español](app/questions.js) son una creación divulgativa de D
 
 Son tres reglas de puntuación. Cada una tiene su propia distribución de referencia por casa sobre los mismos 18.501 perfiles. El orden se basa en la puntuación estandarizada z. Cada barra indica un percentil independiente. [Calibración](calibrar_app.py) · [Puntuaciones](app/score.js)
 
-### Ejecutar y compilar
+### Ejecutar la aplicación desde el código
 
-Con Node.js 24 y npm, ejecuta desde la raíz del repositorio en Windows. La calibración agregada está incluida. Para regenerarla con los datos de origen usa `python calibrar_app.py datos`. [Configuración](package.json)
+Usa **Node.js 22.12.0 o superior con npm**. El flujo se probó en Windows 11 con Node.js 24 y npm 11. Para obtener el código usa Git o descarga el ZIP del repositorio. La primera ejecución requiere internet para descargar las dependencias de npm y Electron. Los recursos y la calibración agregada están en el repositorio. [Dependencias de la aplicación](package-lock.json) · [Instalación de Electron](https://www.electronjs.org/docs/latest/tutorial/installation)
+
+Desde la raíz del repositorio, ejecuta estos comandos en Windows PowerShell.
 
 ```powershell
-npm ci
-node node_modules/electron/install.js
-npm start
-npx electron tests/ui.cjs
-npx electron tests/recorrido.cjs
-npm run installer
+npm.cmd ci
+npm.cmd start
 ```
 
-El instalador aparece en `dist/`. Incluye las tipografías [Cinzel](app/LICENSE-cinzel.txt) y [Pixelify Sans](app/LICENSE-pixelify-sans.txt).
+### Probar la interfaz y generar el instalador
+
+Tras instalar las dependencias, ejecuta desde la misma carpeta.
+
+```powershell
+npx.cmd electron tests/ui.cjs
+npx.cmd electron tests/recorrido.cjs
+npm.cmd run installer
+```
+
+El instalador x64 aparece en `dist/`. La primera compilación requiere internet para descargar las herramientas de empaquetado. Incluye las tipografías [Cinzel](app/LICENSE-cinzel.txt) y [Pixelify Sans](app/LICENSE-pixelify-sans.txt). [Configuración del instalador](package.json)
 
 ## Qué obtuvo el Sombrero
 
@@ -73,7 +89,7 @@ El algoritmo es una **regla de puntuación ponderada**. Por ejemplo, la mitad de
 
 ## Probar y reproducir
 
-Con **Python 3.11 o superior**. El cálculo usa la biblioteca estándar.
+Para calcular afinidades, ejecutar las pruebas de Python o regenerar la calibración se requiere **Python 3.11 o superior**. Estos comandos usan la biblioteca estándar.
 
 ```bash
 git clone https://github.com/DanielDialektico/hp-statistical-sorting-hat.git
@@ -96,6 +112,16 @@ python -m unittest discover -s tests -v
 ```
 
 Los CSV se guardan en `datos/`, una carpeta que Git ignora. En el repositorio se incluyen las cifras agregadas, la calibración, el código y las referencias de cada fuente. [Procedencia y esquema de los datos](investigacion/02-fuentes-y-datos.md)
+
+Para regenerar la calibración que usa la aplicación, ejecuta `python -X utf8 calibrar_app.py datos` desde la raíz. La primera ejecución necesita conexión si faltan los CSV. El script escribe las distribuciones agregadas en `app/reference.js`.
+
+Si también quieres regenerar la gráfica, instala Matplotlib con [`requirements.txt`](requirements.txt). En Windows puedes usar un entorno virtual.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -X utf8 graficos.py
+```
 
 ## Datasets utilizados
 

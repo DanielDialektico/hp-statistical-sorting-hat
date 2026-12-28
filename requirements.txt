@@ -1,0 +1,2 @@
+# Dependencia opcional para regenerar la gráfica con graficos.py.
+matplotlib==3.10.8
