@@ -24,10 +24,23 @@ app.whenReady().then(async()=>{
   assert.equal(await js('main.querySelector("h2").textContent'),'Ravenclaw')
   assert.deepEqual(await js("Array.from(main.querySelectorAll('.row b'),x=>x.textContent)"),['63,3','58,4','49,8','15,0'])
   await capture('result')
-  for(const expected of ['Equilibrado','Mínimo','Literario']){
+  for(const expected of ['Equilibrado','Mínimo','K-medias','Mezcla gaussiana','Literario']){
     assert.equal(await js("$('hat').click();model"),expected)
     assert.equal(await js("main.querySelectorAll('.row').length"),4)
   }
+  const learned = await js(`['K-medias','Mezcla gaussiana'].map(name => score(answers,name).map(row => ({
+    house: row.house, rank: Number(row.rank.toFixed(8))
+  })))`)
+  // Distancias negativas y probabilidades verificadas con scikit-learn.
+  assert.deepEqual(learned, [
+    [{house:'Hufflepuff',rank:-1.143362},{house:'Ravenclaw',rank:-1.15390648},
+     {house:'Gryffindor',rank:-1.80524303},{house:'Slytherin',rank:-2.41300592}],
+    [{house:'Hufflepuff',rank:.48154769},{house:'Gryffindor',rank:.30847522},
+     {house:'Ravenclaw',rank:.17566254},{house:'Slytherin',rank:.03431455}]
+  ])
+  await js("document.querySelector('[data-help=\"K-medias\"]').click()")
+  await capture('model-help')
+  await js("$('model-guide').close()")
   await js("$('edit').click();pick(5);$('reset').click();$('start').click();questions.forEach(()=>pick(3))")
   assert.equal(await js('main.querySelector("h2").textContent'),'Sin casa definida')
   console.log('UI OK')

@@ -70,10 +70,26 @@ app.whenReady().then(async()=>{
   assert.equal(await js("document.querySelector('h2').textContent"),'Ravenclaw')
   await faceMoves()
   await guide()
-  for(const n of [2,3,1]){
-    await click('nav button:nth-child('+n+')')
-    assert.ok(await js("document.querySelector('nav button:nth-child("+n+")').getAttribute('aria-pressed')==='true'"))
-    assert.equal(await js("document.querySelectorAll('.row').length"),4)
+  const modes = ['Equilibrado', 'Mínimo', 'K-medias', 'Mezcla gaussiana', 'Literario']
+  for(const name of modes){
+    const selected = await js("document.querySelector('[data-model][aria-pressed=true]').dataset.model")
+    const verdict = await js("document.querySelector('#verdict').textContent")
+    const help = '[data-help="' + name + '"]'
+    await click(help)
+    assert.ok(await js("document.querySelector('#model-guide').open"))
+    assert.equal(await js("document.querySelector('#model-guide-title').textContent"),'Modelo ' + name)
+    assert.equal(await js("document.querySelector('#model-weights').querySelectorAll('dt').length"),4)
+    await click('#model-guide summary')
+    assert.ok(await js("document.querySelector('#model-guide details').open"))
+    await key('Escape')
+    assert.ok(await js("!document.querySelector('#model-guide').open"))
+    assert.equal(await js("document.activeElement.dataset.help"),name)
+    assert.equal(await js("document.querySelector('[data-model][aria-pressed=true]').dataset.model"),selected)
+    assert.equal(await js("document.querySelector('#verdict').textContent"),verdict)
+
+    await click('[data-model="' + name + '"]')
+    assert.equal(await js("document.querySelector('[data-model][aria-pressed=true]').dataset.model"),name)
+    assert.equal(await js("main.querySelectorAll('.row').length"),4)
   }
   await click('#edit')
   await click('#back')
@@ -91,6 +107,6 @@ app.whenReady().then(async()=>{
   assert.equal(await js("document.querySelectorAll('#text span').length"),0)
   page.debugger.detach()
   assert.deepEqual(errors,[])
-  console.log('OK: ratón, teclado, guía, 57 respuestas, modelos, revisión, reinicio')
+  console.log('OK: ratón, teclado, guía, 57 respuestas, cinco modalidades, ayudas, revisión, reinicio')
   app.exit(0)
 }).catch(e=>{console.error(e);app.exit(1)})

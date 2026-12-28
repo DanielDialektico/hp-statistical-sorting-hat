@@ -4,11 +4,28 @@
 <title>El Sombrero · Dialéktico</title><link rel="stylesheet" href="style.css">
 <body><header><img src="dialektico.png" alt="Dialéktico" width="174"><button id="info">Cómo funciona  ⓘ</button></header>
 <main></main>
-<dialog><h2>La guía de Mmerf</h2>
+<dialog id="guide" aria-labelledby="guide-title"><h2 id="guide-title">La guía de Mmerf</h2>
 <p>Responde del 1 al 6 según cuánto te importa cada idea. Las 57 frases son originales de Dialéktico e inspiradas en los valores de Schwartz. Esta adaptación lúdica carece de validación psicométrica.</p>
-<p>Calculamos diez prioridades relativas a tu media. El modelo literario da más peso a ciertos rasgos. El equilibrado los promedia por igual dentro de cada casa. El mínimo usa la prioridad más baja de cada casa.</p>
+<p>Calculamos diez prioridades relativas a tu media. El modelo literario da más peso a ciertos rasgos. El equilibrado los promedia por igual dentro de cada casa. El mínimo usa la prioridad más baja de cada casa. K-medias y la mezcla gaussiana aprenden cuatro grupos a partir de las afinidades literarias de la muestra. El botón de interrogación explica cada modalidad.</p>
 <p>Gryffindor valora desafíos, autonomía de acción y justicia. Ravenclaw, pensamiento independiente y tolerancia. Hufflepuff, cuidado, confianza y justicia. Slytherin, logro, recursos e imagen.</p>
 <p>Gana la puntuación estandarizada (z) más alta. A menos de 0,20 puntos incluimos otras candidatas. El percentil 80 indica una afinidad superior a cerca del 80 % de la referencia para esa casa. Cada escala es independiente.</p>
 <p>Referencia del PVQ-RR original con 18.501 perfiles adultos, 84 % de aspirantes a empleo en Australia. La comparación es aproximada. Tus respuestas permanecen en memoria hasta reiniciar o cerrar la aplicación.</p>
 <form method="dialog"><button class="gold">Entendido</button></form></dialog>
+<dialog id="model-guide" aria-labelledby="model-guide-title">
+  <span class="speaker">Cómo se calcula</span>
+  <h2 id="model-guide-title"></h2>
+  <p id="model-rule"></p>
+  <div class="model-example">
+    <h3 id="model-example-title"></h3>
+    <p id="model-example-input"></p>
+    <p id="model-example"></p>
+  </div>
+  <p id="model-input"></p>
+  <details>
+    <summary id="model-values-title"></summary>
+    <dl id="model-weights"></dl>
+  </details>
+  <p id="model-interpretation"></p>
+  <form method="dialog"><button class="gold" autofocus>Entendido</button></form>
+</dialog>
 <script src="reference.js"></script><script src="questions.js"></script><script src="score.js"></script><script src="ui.js"></script></body></html>

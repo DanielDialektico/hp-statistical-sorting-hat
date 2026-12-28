@@ -1,0 +1,33 @@
+{
+  "perfiles": 18501,
+  "resultados": {
+    "Literario": {
+      "casas": {
+        "Gryffindor": 4134,
+        "Ravenclaw": 3965,
+        "Hufflepuff": 4867,
+        "Slytherin": 5535
+      },
+      "coincide_con_literario": 18501
+    },
+    "K-medias": {
+      "casas": {
+        "Gryffindor": 4488,
+        "Ravenclaw": 3731,
+        "Hufflepuff": 5792,
+        "Slytherin": 4490
+      },
+      "coincide_con_literario": 10393
+    },
+    "Mezcla gaussiana": {
+      "casas": {
+        "Gryffindor": 4695,
+        "Ravenclaw": 3045,
+        "Hufflepuff": 8095,
+        "Slytherin": 2666
+      },
+      "coincide_con_literario": 7652
+    },
+    "K-medias y mezcla gaussiana": 11558
+  }
+}

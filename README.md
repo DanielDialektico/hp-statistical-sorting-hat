@@ -6,15 +6,15 @@ Un proyecto de [Dialéktico](https://dialektico.com/) que reparte **18.501 perfi
 
 ## Juega en Windows
 
-**[Descargar Sombrero de Dialéktico 1.0.3 para Windows x64](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/download/v1.0.3/Sombrero-Dialektico-1.0.3-Windows-x64.exe)** · [Versión y huella SHA-256](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.0.3). Instalador sin firma digital.
+**[Descargar Sombrero de Dialéktico 1.1.0 para Windows x64](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/download/v1.1.0/Sombrero-Dialektico-1.1.0-Windows-x64.exe)** · [Versión y huella SHA-256](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.1.0). Instalador sin firma digital.
 
 ### Requisitos para jugar
 
 - **Windows 10 u 11 de 64 bits (x64)**. La aplicación se probó en Windows 11. [Compatibilidad de Electron con Windows](https://www.electronjs.org/blog/windows-7-to-8-1-deprecation-notice)
-- **Alrededor de 1 GB libre durante la instalación**. El archivo de descarga ocupa 125 MB y la aplicación incluye su entorno de ejecución. [Descarga publicada](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.0.3)
+- **Alrededor de 1 GB libre durante la instalación**. El archivo de descarga ocupa 125 MB y la aplicación incluye su entorno de ejecución. [Descarga publicada](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.1.0)
 - **Conexión a internet para descargar el instalador**. Una vez descargado, puedes instalar y jugar sin conexión. El instalador incluye todo lo necesario, con la calibración y los recursos gráficos.
 
-Abre el archivo `Sombrero-Dialektico-1.0.3-Windows-x64.exe` y sigue el asistente. Al terminar, puedes abrir la aplicación desde el asistente o buscar **Sombrero de Dialéktico** en el menú Inicio.
+Abre el archivo `Sombrero-Dialektico-1.1.0-Windows-x64.exe` y sigue el asistente. Al terminar, puedes abrir la aplicación desde el asistente o buscar **Sombrero de Dialéktico** en el menú Inicio.
 
 Pulsa el sombrero para empezar. Las preguntas y el veredicto aparecen palabra por palabra en globos de diálogo, al ritmo de la boca del sombrero. Con movimiento reducido, el texto aparece de inmediato. Mmerf mago abre la guía en cualquier pantalla. Responde con el ratón o las teclas del 1 al 6. Toca el sombrero durante el cuestionario para recibir pistas y al final para cambiar de modelo. Puedes volver atrás y corregir respuestas. Al cerrar o empezar otra partida se descartan las respuestas. Funciona sin conexión. [Interfaz](app/ui.js)
 
@@ -27,8 +27,10 @@ Las [57 frases en español](app/questions.js) son una creación divulgativa de D
 | Literario | Media con los [pesos de la investigación](investigacion/01-metodologia.md). |
 | Equilibrado | Media simple. Todos los valores de una casa pesan igual. [Cálculo](app/score.js) |
 | Mínimo | Toma la prioridad más baja. Permite explorar qué ocurre si un valor muy alto no puede compensar otro bajo. [Cálculo](app/score.js) |
+| K-medias | Aprende cuatro centros y elige el más cercano a tus afinidades literarias. [Metodología](investigacion/05-modelos-entrenados.md) |
+| Mezcla gaussiana | Aprende cuatro grupos que pueden solaparse y elige el de mayor probabilidad bajo el modelo. [Metodología](investigacion/05-modelos-entrenados.md) |
 
-Son tres reglas de puntuación. Cada una tiene su propia distribución de referencia por casa sobre los mismos 18.501 perfiles. El orden se basa en la puntuación estandarizada z. Cada barra indica un percentil independiente. [Calibración](calibrar_app.py) · [Puntuaciones](app/score.js)
+El botón **?** de cada modalidad abre su regla de cálculo, un ejemplo y los pesos o los centros de las casas. Al cambiar de modalidad se reutilizan las mismas respuestas. Cada barra muestra un percentil respecto a los 18.501 perfiles de referencia para esa casa y modalidad. [Calibración](calibrar_app.py) · [Puntuaciones](app/score.js)
 
 ### Ejecutar la aplicación desde el código
 
@@ -89,7 +91,7 @@ El algoritmo es una **regla de puntuación ponderada**. Por ejemplo, la mitad de
 
 ## Probar y reproducir
 
-Para calcular afinidades, ejecutar las pruebas de Python o regenerar la calibración se requiere **Python 3.11 o superior**. Estos comandos usan la biblioteca estándar.
+Para calcular afinidades y ejecutar las pruebas de Python se requiere **Python 3.11 o superior**. Estos comandos usan la biblioteca estándar.
 
 ```bash
 git clone https://github.com/DanielDialektico/hp-statistical-sorting-hat.git
@@ -113,7 +115,12 @@ python -m unittest discover -s tests -v
 
 Los CSV se guardan en `datos/`, una carpeta que Git ignora. En el repositorio se incluyen las cifras agregadas, la calibración, el código y las referencias de cada fuente. [Procedencia y esquema de los datos](investigacion/02-fuentes-y-datos.md)
 
-Para regenerar la calibración que usa la aplicación, ejecuta `python -X utf8 calibrar_app.py datos` desde la raíz. La primera ejecución necesita conexión si faltan los CSV. El script escribe las distribuciones agregadas en `app/reference.js`.
+Para volver a entrenar los modelos de la aplicación, instala las [dependencias de entrenamiento](requirements-modelos.txt) en un entorno con Python 3.11 y ejecuta los siguientes comandos. La primera ejecución necesita conexión si faltan los CSV. [Metodología de entrenamiento](investigacion/05-modelos-entrenados.md)
+
+```bash
+python -m pip install -r requirements-modelos.txt
+python -X utf8 calibrar_app.py datos
+```
 
 Si también quieres regenerar la gráfica, instala Matplotlib con [`requirements.txt`](requirements.txt). En Windows puedes usar un entorno virtual.
 

@@ -83,12 +83,33 @@ progress::-webkit-progress-value{background:#ffba59}
 }
 .result .speech {margin: 12px 0 8px}
 .result .speech h2 {font: clamp(24px,3vw,32px) cinzel; min-height: 0; margin-top: 4px}
-#choices,nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#choices,.model-options{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+#choices{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);gap:10px}
 #choices button,nav button{background:#341d35;border:1px solid #764151;padding:13px 0;border-radius:5px}
 #choices b{display:block;color:#ffd47a;font:27px pixel}
 #choices button:hover,nav button:hover{background:#542038;border-color:#ef9762}
 button[aria-pressed=true]{border-color:gold!important;box-shadow:inset 0 0 0 2px #ffc86c;color:#ffdb84}
-nav{margin-top:12px}
+nav {display: grid; gap: 8px; margin-top: 10px}
+.model-group > span {display: block; margin-bottom: 4px; color: #ccb6c7; font-size: 12px}
+.model-picker button {min-height: 36px}
+.model-picker [data-model] {padding-block: 6px}
+.model-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 31px;
+}
+.model-picker [data-model] {
+  padding-inline: 3px;
+  border-radius: 5px 0 0 5px;
+}
+.model-picker .model-help {
+  padding: 0;
+  background: #43263e;
+  color: #ffcf77;
+  border-left: 0;
+  border-radius: 0 5px 5px 0;
+  font: 20px pixel;
+}
+.model-picker button:focus-visible {position: relative; z-index: 1}
 dialog h2{font:32px cinzel;min-height:0;margin:15px 0 5px}
 .result footer{margin-top:10px}
 .near{color:#ffcd85;margin-top:6px}
@@ -113,3 +134,18 @@ dialog p{font-size:16px;margin:12px 0}
 .playing output{bottom:29%}
 .home h1{font-size:min(4.1vw,7vh)}
 @media(max-aspect-ratio: 6/5){.home #wizard{bottom:34%}}
+
+#model-guide {width: min(580px, calc(100% - 48px))}
+#model-guide h2 {margin-top: 7px}
+.model-example {
+  padding: 10px 14px;
+  background: #321b35;
+  border-left: 2px solid #d89554;
+}
+.model-example h3 {margin: 0; color: #ffdc99; font-size: 16px}
+.model-example p {margin: 6px 0 0}
+#model-example {color: #ffdc99}
+#model-guide summary {color: #ffce85; cursor: pointer; padding: 6px 0}
+#model-guide dl {margin: 5px 0 8px}
+#model-guide dt {margin: 8px 0 2px; font-weight: 600}
+#model-guide dd {margin: 0; color: #e3cbdb; font-size: 14px}
