@@ -27,28 +27,77 @@ function scene(){
 }
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+
 reducedMotion.addEventListener('change', event => {
-  if (event.matches) animateHat(0)
+  if (event.matches) {
+    finishDialogue()
+    animateHat(0, [])
+  }
 })
 
-function animateHat(duration) {
-  document.querySelectorAll('#hat .eye, #hat .mouth').forEach(feature => {
-    feature.getAnimations().forEach(animation => animation.cancel())
-    if (reducedMotion.matches || !duration) return
-    const poses = feature.classList.contains('eye')
-      ? ['scaleY(1)', 'scaleY(.28)', 'scaleY(1.22)', 'translateY(1px)', 'scaleY(1)']
-      : ['scaleY(.32)', 'scaleY(1)', 'scaleY(.46)', 'scaleY(.85)', 'scaleY(.32)']
-    feature.animate(poses.map(transform => ({transform})), {
-      duration: duration / 3, iterations: 3, easing: 'steps(2, end)'
-    })
-  })
+function finishDialogue() {
+  document.getAnimations().filter(animation => animation.id === 'dialogue-word')
+    .forEach(animation => animation.finish())
 }
+
+function showDialogue(line) {
+  finishDialogue()
+  if (reducedMotion.matches) {
+    animateHat(0, [])
+    return
+  }
+
+  const parts = line.textContent.split(/(\s+)/)
+  const beats = []
+  let duration = 0
+  line.replaceChildren(...parts.map(part => {
+    if (!part.trim()) return document.createTextNode(part)
+    const word = document.createElement('span')
+    word.textContent = part
+    const length = parts.length === 1 ? 450 : 65 + Math.min(part.length, 10) * 9
+    beats.push({start: duration, length})
+    const reveal = word.animate([{opacity: 0}, {opacity: 1}], {
+      delay: duration, duration: 35, fill: 'backwards'
+    })
+    reveal.id = 'dialogue-word'
+    duration += length
+    return word
+  }))
+  animateHat(duration, beats)
+}
+
+function animateHat(duration, beats) {
+  const mouth = document.querySelector('#hat .mouth')
+  const eyes = document.querySelectorAll('#hat .eye')
+  for (const feature of [mouth, ...eyes]) {
+    feature?.getAnimations().forEach(animation => animation.cancel())
+  }
+  if (!mouth || !duration || reducedMotion.matches) return
+
+  // Cada palabra abre la boca al aparecer y la vuelve a cerrar antes de la siguiente.
+  const poses = beats.flatMap(({start, length}) => [
+    {offset: start / duration, transform: 'scaleY(.38)'},
+    {offset: (start + length * .28) / duration, transform: 'scaleY(1)'},
+    {offset: (start + length * .77) / duration, transform: 'scaleY(.32)'}
+  ])
+  poses.push({offset: 1, transform: 'scaleY(.32)'})
+  mouth.animate(poses, {duration})
+  for (const eye of eyes) {
+    eye.animate([
+      {offset: 0, transform: 'scaleY(1)'},
+      {offset: .52, transform: 'scaleY(1)'},
+      {offset: .65, transform: 'scaleY(.2)'},
+      {offset: .76, transform: 'scaleY(1)'}
+    ], {duration})
+  }
+}
+
 function magic(){
   $('hat').onclick=()=>{
     const out = main.querySelector('output')
-    animateHat(1000)
-    out.textContent=hints[hint++%hints.length]
     out.getAnimations().forEach(a=>a.cancel())
+    out.textContent=hints[hint++%hints.length]
+    showDialogue(out)
     if (reducedMotion.matches) {
       out.animate([{opacity:1},{opacity:1}],3200)
     } else {
@@ -64,7 +113,7 @@ function home(){
 }
 function quiz(){
   main.className='playing'
-  main.innerHTML=wizard()+scene()+'<section><div class="line"><small id="counter"></small><button id="back">← Anterior</button></div><progress max="57"></progress><p>¿Cuánto te importa…?</p><h2 aria-live="polite" id="text"></h2><div id="choices">'+labels.map((l,i)=>'<button value="'+(i+1)+'"><b>'+(i+1)+'</b>'+l+'</button>').join('')+'</div><footer>Elige una opción o pulsa una tecla del 1 al 6.</footer></section>'
+  main.innerHTML=wizard()+scene()+'<section><div class="line"><small id="counter"></small><button id="back">← Anterior</button></div><progress max="57"></progress><div class="speech"><span class="speaker">El Sombrero</span><p>¿Cuánto te importa…?</p><h2 aria-live="polite" id="text"></h2></div><div id="choices">'+labels.map((l,i)=>'<button value="'+(i+1)+'"><b>'+(i+1)+'</b>'+l+'</button>').join('')+'</div><footer>Elige una opción o pulsa una tecla del 1 al 6.</footer></section>'
   magic()
   $('back').onclick=()=>{if(index>0){index--;draw()}else home()}
   for(const b of $('choices').children) b.onclick=e=>{pick(+b.value)}
@@ -76,7 +125,7 @@ function draw(){
   $('back').textContent=index?'← Anterior':'← Inicio'
   main.querySelector('progress').value=index+1
   $('text').textContent=questions[index]
-  animateHat(920)
+  showDialogue($('text'))
   for(const b of $('choices').children) b.setAttribute('aria-pressed', +b.value===answers[index])
 }
 function pick(n){
@@ -95,17 +144,25 @@ function results(){
   const close=rows.slice(1).filter(r=>top.z-r.z<reference.margin)
   const tie=close.some(r=>top.z-r.z<1e-12)
   const titles={'Literario':'Destaca los valores centrales de cada casa.',Equilibrado:'Cada valor de la casa pesa lo mismo.',Mínimo:'Cuenta el valor más bajo de cada casa.'}
-  let body='<h2>Sin casa definida</h2><p>Las diez prioridades tienen la misma puntuación. Puedes revisar tus respuestas.</p>'
+  const verdict = !top ? 'Sin casa definida' : tie
+    ? 'Empate · ' + rows.filter(row => top.z - row.z < 1e-12).map(row => row.house).join(' y ')
+    : top.house
+  const houseColor = top && !tie ? colors[top.house] : 'inherit'
+  const dialogue = `<div class="speech">
+    <span class="speaker">El Sombrero · Veredicto</span>
+    <h2 id="verdict" aria-live="polite" style="color:${houseColor}">${verdict}</h2>
+  </div>`
+  let body='<p>Las diez prioridades tienen la misma puntuación. Puedes revisar tus respuestas.</p>'
   if(top){
-    body='<h2 style="color:'+colors[top.house]+'">'+(tie?'Empate · '+rows.filter(r=>top.z-r.z<1e-12).map(r=>r.house).join(' y '):top.house)+'</h2>'+
+    body=
       (tie?'':'<div>'+(model==='Mínimo'?'Valor limitante':'Valor más alto de la casa')+' · '+top.key+'</div>')+
       (close.length?'<div class="near">A menos de 0,20 z · '+[top,...close].map(r=>r.house).join(', ')+'</div>':'')+
       '<div class="line legend"><span>CASA &nbsp; / &nbsp; PUNTUACIÓN Z</span><span>PERCENTIL</span></div>'+
       rows.map(r=>'<div class="row" style="--c:'+colors[r.house]+'"><div class="line"><span>'+r.house+' <em>'+fmt(r.z,2)+'</em></span><b>'+fmt(r.level)+'</b></div><div class="bar"><i style="width:'+r.level+'%"></i></div></div>').join('')+
       '<footer>Gana la z más alta. Los percentiles comparan cada casa con 18.501 perfiles. Son orientativos y no expresan probabilidades.</footer>'
   }
-  main.innerHTML=wizard()+scene()+'<section><small>COMPARA LOS MODELOS</small><nav>'+Object.keys(reference.models).map(m=>'<button aria-pressed="'+(m===model)+'">'+m+'</button>').join('')+'</nav><footer>'+titles[model]+'</footer>'+body+'<div class="actions"><button id="edit">← Revisar</button><button id="reset" class="gold">Nueva partida</button></div></section>'
-  animateHat(1500)
+  main.innerHTML=wizard()+scene()+'<section><small>COMPARA LOS MODELOS</small><nav>'+Object.keys(reference.models).map(m=>'<button aria-pressed="'+(m===model)+'">'+m+'</button>').join('')+'</nav><footer>'+titles[model]+'</footer>'+dialogue+body+'<div class="actions"><button id="edit">← Revisar</button><button id="reset" class="gold">Nueva partida</button></div></section>'
+  showDialogue($('verdict'))
   for(const b of main.querySelectorAll('nav button')) b.onclick=()=>{model=b.textContent;results();main.querySelector('nav [aria-pressed=true]').focus()}
   $('hat').onclick=()=>{const names=Object.keys(reference.models);model=names[(names.indexOf(model)+1)%names.length];results()}
   $('edit').onclick=()=>{index=56;quiz()}

@@ -45,17 +45,51 @@ footer{font-size:14px;color:#ccb6c7;margin-top:18px;line-height:1.4}
 .playing{display:grid;grid-template-columns:40% 60%;background:radial-gradient(ellipse at top left,#4c1931,#1b1026 80%)}
 .playing .scene{border-right:2px solid #9a4d45}
 .playing section{padding:30px 8%;align-self:center;overflow:auto;max-height:100%}
-progress{width:100%;height:6px;margin:10px 0 32px;appearance:none}
+progress{width:100%;height:6px;margin:10px 0 20px;appearance:none}
 progress::-webkit-progress-bar,.bar{background:#493047}
 progress::-webkit-progress-value{background:#ffba59}
-.playing h2{font:600 clamp(22px,2.4vw,32px)/1.3 'Segoe UI';min-height:4em;margin-bottom:18px}
+.speech {
+  position: relative;
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border: 1px solid #a6625d;
+  background: #321b35;
+  box-shadow: inset 0 1px #f6af6d21;
+}
+.speech::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border-left: 1px solid #a6625d;
+  border-bottom: 1px solid #a6625d;
+  transform: rotate(45deg);
+}
+.speaker {
+  display: block;
+  color: #ffca73;
+  font: 14px pixel;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.speech p {margin: 6px 0; font-size: 16px}
+.playing .speech h2 {
+  font: 600 clamp(21px,2.4vw,30px)/1.23 'Segoe UI';
+  min-height: 2.46em;
+  margin: 0;
+}
+.result .speech {margin: 12px 0 8px}
+.result .speech h2 {font: clamp(24px,3vw,32px) cinzel; min-height: 0; margin-top: 4px}
 #choices,nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 #choices button,nav button{background:#341d35;border:1px solid #764151;padding:13px 0;border-radius:5px}
 #choices b{display:block;color:#ffd47a;font:27px pixel}
 #choices button:hover,nav button:hover{background:#542038;border-color:#ef9762}
 button[aria-pressed=true]{border-color:gold!important;box-shadow:inset 0 0 0 2px #ffc86c;color:#ffdb84}
 nav{margin-top:12px}
-.result h2,dialog h2{font:32px cinzel;min-height:0;margin:15px 0 5px}
+dialog h2{font:32px cinzel;min-height:0;margin:15px 0 5px}
 .result footer{margin-top:10px}
 .near{color:#ffcd85;margin-top:6px}
 .legend{margin:18px 0 8px;font:12px monospace;color:#e8bfa7}
@@ -69,7 +103,7 @@ i{display:block;height:100%;background:var(--c)}
 dialog{max-width:610px;color:#fff;background:#24132a;padding:28px;border:1px solid #d89554}
 dialog::backdrop{background:#100719bb}
 dialog p{font-size:16px;margin:12px 0}
-@media(max-height:690px){.playing section{padding:12px 6%}.home section{bottom:3%}h1{font-size:35px}.result h2{margin-top:8px}.row{margin-bottom:6px}}
+@media(max-height:690px){.playing section{padding:12px 6%}.home section{bottom:3%}h1{font-size:35px}.row{margin-bottom:6px}}
 @media(prefers-reduced-motion:reduce){.spark{animation:none}}
 
 #wizard{position:absolute;z-index:2;bottom:3%;left:2%;width:min(15%,21vh);padding:0;filter:drop-shadow(0 5px 9px #160b23)}

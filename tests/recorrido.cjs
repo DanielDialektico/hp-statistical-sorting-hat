@@ -42,6 +42,14 @@ app.whenReady().then(async()=>{
   await guide()
   await click('#start')
   await faceMoves()
+  assert.ok(await js(`(() => {
+    const secondWord = document.querySelector('#text span:nth-of-type(2)').getAnimations()[0]
+    const mouth = document.querySelector('.mouth').getAnimations()[0]
+    const delay = secondWord.effect.getTiming().delay
+    return mouth.effect.getKeyframes().some(frame =>
+      Math.abs(frame.offset * mouth.effect.getTiming().duration - delay) < 0.01
+    )
+  })()`), 'La segunda palabra y su movimiento de boca deben comenzar juntos')
   await guide()
   await click('#hat')
   assert.ok(await js("document.querySelector('output').textContent"))
@@ -80,6 +88,7 @@ app.whenReady().then(async()=>{
   assert.ok(await js("matchMedia('(prefers-reduced-motion: reduce)').matches"))
   await key('5')
   assert.equal(await js("document.querySelector('.mouth').getAnimations().length"),0)
+  assert.equal(await js("document.querySelectorAll('#text span').length"),0)
   page.debugger.detach()
   assert.deepEqual(errors,[])
   console.log('OK: ratón, teclado, guía, 57 respuestas, modelos, revisión, reinicio')
