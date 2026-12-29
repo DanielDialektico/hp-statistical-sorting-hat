@@ -149,3 +149,25 @@ dialog p{font-size:16px;margin:12px 0}
 #model-guide dl {margin: 5px 0 8px}
 #model-guide dt {margin: 8px 0 2px; font-weight: 600}
 #model-guide dd {margin: 0; color: #e3cbdb; font-size: 14px}
+
+#tie-preference {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid #a6625d;
+  background: #29172d;
+}
+#tie-preference h3 {margin: 0 0 4px; color: #ffdc99; font-size: 17px}
+#tie-preference p, #tie-preference label {margin: 0 0 8px; color: #efdbdc; font-size: 14px}
+#tie-preference label {display: block}
+#tie-preference select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #a6625d;
+  color: #ffefcf;
+  background: #341d35;
+  color-scheme: dark;
+}
+#tie-preference .line {margin-top: 10px}
+#tie-preference .gold {font-size: 17px; padding: 7px 16px}
+.preference-note {gap: 8px; color: #ffdc99; font-size: 14px}
+.preference-note button {white-space: nowrap; text-decoration: underline}

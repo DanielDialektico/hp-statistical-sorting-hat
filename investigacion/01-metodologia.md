@@ -15,6 +15,12 @@ La pregunta del proyecto es «¿a qué casa se parece más lo que una persona va
 
 Justicia e igualdad cuenta en Gryffindor y Hufflepuff. En Gryffindor acompaña a la disposición a actuar. En Hufflepuff se combina con cuidado y compromiso. El cuestionario mide prioridades autoinformadas. Búsqueda de desafíos representa parte de la audacia, autonomía de pensamiento representa parte del ingenio, y logro y recursos representan parte de la ambición. El puntaje expresa afinidad con esos perfiles definidos para el proyecto. ([Guía de las casas](https://www.harrypotter.com/features/hogwarts-house-meanings), [Schwartz et al., refinamiento de la teoría](https://pubmed.ncbi.nlm.nih.gov/22823292/))
 
+## Decisiones con LLM as judge
+
+Se usó el modelo de lenguaje de Codex (OpenAI) como juez cualitativo (*LLM as judge*) al traducir los rasgos de las casas en facetas del PVQ-RR y proponer sus pesos. El LLM contrastó las descripciones literarias con las definiciones de valores de Schwartz. Su juicio quedó fijado en la tabla de arriba como una decisión editorial del proyecto. En la aplicación, las respuestas, los percentiles y los veredictos se procesan con las reglas y modelos numéricos publicados. [Casas de Hogwarts](https://www.harrypotter.com/features/hogwarts-house-meanings) · [Definiciones de los valores](https://pubmed.ncbi.nlm.nih.gov/22823292/) · [Reglas de puntuación](../app/score.js)
+
+El LLM también propuso el margen de 5 puntos porcentuales para el desempate de la mezcla gaussiana. Es una convención de diseño. La escena de *La piedra filosofal* inspiró la opción de descartar una casa, como hace Harry al pedir que Slytherin quede fuera. En un caso reñido, la preferencia la expresa la persona que usa la app. [Escena de la Selección](https://www.harrypotter.com/features/why-the-philosophers-stone-sorting-ceremony-was-basically-the-best-one) · [Regla de desempate](05-modelos-entrenados.md#desempate-por-preferencia-personal)
+
 ## Cálculo paso a paso
 
 1. **Armonizar.** Cada adaptador transforma una respuesta completa al PVQ-RR en 57 enteros de 1 a 6 en el orden de Schwartz. Se conserva la cohorte de procedencia y se filtran los perfiles adultos. Las decisiones por archivo están en [Fuentes y datos](02-fuentes-y-datos.md). ([Manual del PVQ-RR](https://www.researchgate.net/publication/308166496_Coding_and_analyzing_PVQ-RR_data_instructions_for_the_revised_Portrait_Values_Questionnaire))
@@ -49,3 +55,7 @@ El porcentaje de asignaciones es una descripción de la muestra bajo una regla e
 - [Schwartz et al. 2012, Refining the theory of basic individual values](https://pubmed.ncbi.nlm.nih.gov/22823292/)
 - [Schwartz, Coding and analyzing PVQ-RR data](https://www.researchgate.net/publication/308166496_Coding_and_analyzing_PVQ-RR_data_instructions_for_the_revised_Portrait_Values_Questionnaire)
 - [Anglim y Marty 2025, Cognitive Ability and Personal Values](https://journals.sagepub.com/doi/full/10.1177/19485506241281025)
+
+- [Reglas de puntuación de la app](../app/score.js)
+- [Escena de la Selección](https://www.harrypotter.com/features/why-the-philosophers-stone-sorting-ceremony-was-basically-the-best-one)
+- [Regla de desempate](05-modelos-entrenados.md#desempate-por-preferencia-personal)

@@ -85,3 +85,21 @@ function score(answers, name) {
   }).sort((a,b)=>b.rank-a.rank)
   return rows
 }
+
+const GAUSSIAN_TIE_MARGIN = 0.05
+
+function gaussianFinalists(rows) {
+  if (rows.length < 2) return []
+  const finalists = rows.filter(row => rows[0].rank - row.rank <= GAUSSIAN_TIE_MARGIN + Number.EPSILON)
+  return finalists.length > 1 ? finalists : []
+}
+
+function resolveVerdict(rows, finalists, preference) {
+  const chosen = finalists.find(row => row.house === preference?.house)
+  if (chosen && preference.action === 'prefer') return [chosen]
+
+  const eligible = chosen && preference.action === 'exclude'
+    ? finalists.filter(row => row !== chosen)
+    : rows
+  return eligible.filter(row => eligible[0].rank - row.rank < 1e-12)
+}

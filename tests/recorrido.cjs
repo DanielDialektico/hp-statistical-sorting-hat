@@ -90,6 +90,7 @@ app.whenReady().then(async()=>{
     await click('[data-model="' + name + '"]')
     assert.equal(await js("document.querySelector('[data-model][aria-pressed=true]').dataset.model"),name)
     assert.equal(await js("main.querySelectorAll('.row').length"),4)
+    assert.equal(await js("!!$('tie-preference')"),false)
   }
   await click('#edit')
   await click('#back')
@@ -105,8 +106,53 @@ app.whenReady().then(async()=>{
   await key('5')
   assert.equal(await js("document.querySelector('.mouth').getAnimations().length"),0)
   assert.equal(await js("document.querySelectorAll('#text span').length"),0)
+  await js(`$('back').click(); $('back').click(); $('start').click();
+    ${JSON.stringify(require('../ejemplos/desempate.json'))}.forEach(value => pick(value))`)
+  assert.equal(await js("!!$('tie-preference')"),false)
+  await click('[data-model="Mezcla gaussiana"]')
+  assert.equal(await js("$('verdict').textContent"),'El Sombrero duda')
+  assert.deepEqual(await js("Array.from($('preferred-house').options, option => option.value)"),[
+    '', 'prefer:Slytherin', 'prefer:Gryffindor', 'exclude:Slytherin', 'exclude:Gryffindor'
+  ])
+  const metrics = await js("main.querySelector('.legend').parentElement.querySelectorAll('.row').length")
+  assert.equal(metrics,4)
+  const probabilities = await js("Array.from(main.querySelectorAll('.row em'), row=>row.textContent)")
+  await js("$('preferred-house').value='exclude:Slytherin'")
+  await click('#tie-preference button[type=submit]')
+  assert.equal(await js("$('verdict').textContent"),'Gryffindor')
+  assert.match(await js("main.querySelector('.preference-note').textContent"),/descartar Slytherin/)
+  assert.deepEqual(await js("Array.from(main.querySelectorAll('.row em'), row=>row.textContent)"),probabilities)
+  await click('#edit-preference')
+  await click('#skip-preference')
+  assert.equal(await js("$('verdict').textContent"),'Slytherin')
+  await click('#edit-preference')
+  await js("$('preferred-house').value='prefer:Gryffindor'")
+  await click('#tie-preference button[type=submit]')
+  assert.equal(await js("$('verdict').textContent"),'Gryffindor')
+  await click('[data-model="Literario"]')
+  assert.equal(await js("!!$('edit-preference')"),false)
+  await click('[data-model="Mezcla gaussiana"]')
+  assert.equal(await js("$('verdict').textContent"),'Gryffindor')
+
+  await click('#edit')
+  await key('1')
+  assert.equal(await js('preference'),null)
+
+  const boundary = await js(`(() => {
+    const rows = [
+      {house:'Gryffindor',rank:.29},{house:'Ravenclaw',rank:.24},
+      {house:'Hufflepuff',rank:.24},{house:'Slytherin',rank:.23}
+    ]
+    const finalists = gaussianFinalists(rows)
+    const reject = resolveVerdict(rows, finalists, {action:'exclude',house:'Gryffindor'})
+    const outside = resolveVerdict(rows, finalists, {action:'prefer',house:'Slytherin'})
+    return [finalists.map(row=>row.house),reject.map(row=>row.house),outside.map(row=>row.house)]
+  })()`)
+  assert.deepEqual(boundary,[
+    ['Gryffindor','Ravenclaw','Hufflepuff'],['Ravenclaw','Hufflepuff'],['Gryffindor']
+  ])
   page.debugger.detach()
   assert.deepEqual(errors,[])
-  console.log('OK: ratón, teclado, guía, 57 respuestas, cinco modalidades, ayudas, revisión, reinicio')
+  console.log('OK: ratón, teclado, guía, 57 respuestas, cinco modalidades, ayudas, desempate, revisión, reinicio')
   app.exit(0)
 }).catch(e=>{console.error(e);app.exit(1)})

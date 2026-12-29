@@ -25,6 +25,16 @@ Los percentiles de K-medias se calculan con la distancia negativa al centro, de 
 
 K-medias y mezcla gaussiana coinciden en 11.558 de 18.501 casos (62,5 %). Estas cifras describen el acuerdo en la misma muestra de ajuste. Ambas modalidades comparten las afinidades literarias como entrada y heredan la composición de la muestra. [Cifras](../resultados/modelos-app.json) · [Cohortes](02-fuentes-y-datos.md)
 
+## Desempate por preferencia personal
+
+La pregunta se muestra solo en **Mezcla gaussiana** cuando dos o más casas están a **5 puntos porcentuales o menos de la primera**. El umbral es inclusivo y se aplica a las probabilidades de grupo antes de redondear. El margen es una decisión de diseño propuesta con un [LLM as judge](01-metodologia.md#decisiones-con-llm-as-judge). La opción de descartar una casa se inspira en la selección de Harry en *La piedra filosofal*. [Escena de la Selección](https://www.harrypotter.com/features/why-the-philosophers-stone-sorting-ceremony-was-basically-the-best-one) · [Implementación](../app/score.js)
+
+- Si eliges una finalista, esa casa se anuncia como veredicto. [Implementación](../app/score.js)
+- Si descartas una finalista, el Sombrero elige la de mayor probabilidad entre las que quedan. Un empate exacto restante se muestra como tal. [Implementación](../app/score.js)
+- Si sigues sin preferencia, se conserva el resultado estadístico. En los tres casos, la tabla conserva las probabilidades, los percentiles y su orden. [Interfaz](../app/ui.js)
+
+Por ejemplo, el [perfil sintético para el desempate](../ejemplos/desempate.json) obtiene **38,37 % para Slytherin** y **34,64 % para Gryffindor**. Si la persona descarta Slytherin, el Sombrero da Gryffindor, mientras la tabla conserva las dos probabilidades. Esta preferencia solo se usa durante la partida. Si cambian las respuestas, se vuelve a evaluar si hay finalistas. [Prueba del recorrido](../tests/recorrido.cjs)
+
 ## Fuentes
 
 - [Método literario](01-metodologia.md)
@@ -35,3 +45,9 @@ K-medias y mezcla gaussiana coinciden en 11.558 de 18.501 casos (62,5 %). Estas 
 - [Puntuación en la aplicación](../app/score.js)
 - [Centros exportados](../app/reference.js)
 - [Resultados agregados](../resultados/modelos-app.json)
+
+- [Decisiones con LLM as judge](01-metodologia.md#decisiones-con-llm-as-judge)
+- [Escena de la Selección](https://www.harrypotter.com/features/why-the-philosophers-stone-sorting-ceremony-was-basically-the-best-one)
+- [Interfaz de desempate](../app/ui.js)
+- [Perfil de ejemplo](../ejemplos/desempate.json)
+- [Prueba del recorrido](../tests/recorrido.cjs)

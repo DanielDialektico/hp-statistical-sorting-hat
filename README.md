@@ -6,15 +6,15 @@ Un proyecto de [Dialéktico](https://dialektico.com/) que reparte **18.501 perfi
 
 ## Juega en Windows
 
-**[Descargar Sombrero de Dialéktico 1.1.0 para Windows x64](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/download/v1.1.0/Sombrero-Dialektico-1.1.0-Windows-x64.exe)** · [Versión y huella SHA-256](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.1.0). Instalador sin firma digital.
+**[Descargar Sombrero de Dialéktico 1.2.0 para Windows x64](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/download/v1.2.0/Sombrero-Dialektico-1.2.0-Windows-x64.exe)** · [Versión y huella SHA-256](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.2.0). Instalador sin firma digital.
 
 ### Requisitos para jugar
 
 - **Windows 10 u 11 de 64 bits (x64)**. La aplicación se probó en Windows 11. [Compatibilidad de Electron con Windows](https://www.electronjs.org/blog/windows-7-to-8-1-deprecation-notice)
-- **Alrededor de 1 GB libre durante la instalación**. El archivo de descarga ocupa 125 MB y la aplicación incluye su entorno de ejecución. [Descarga publicada](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.1.0)
+- **Alrededor de 1 GB libre durante la instalación**. El archivo de descarga ocupa 125 MB y la aplicación incluye su entorno de ejecución. [Descarga publicada](https://github.com/DanielDialektico/hp-statistical-sorting-hat/releases/tag/v1.2.0)
 - **Conexión a internet para descargar el instalador**. Una vez descargado, puedes instalar y jugar sin conexión. El instalador incluye todo lo necesario, con la calibración y los recursos gráficos.
 
-Abre el archivo `Sombrero-Dialektico-1.1.0-Windows-x64.exe` y sigue el asistente. Al terminar, puedes abrir la aplicación desde el asistente o buscar **Sombrero de Dialéktico** en el menú Inicio.
+Abre el archivo `Sombrero-Dialektico-1.2.0-Windows-x64.exe` y sigue el asistente. Al terminar, puedes abrir la aplicación desde el asistente o buscar **Sombrero de Dialéktico** en el menú Inicio.
 
 Pulsa el sombrero para empezar. Las preguntas y el veredicto aparecen palabra por palabra en globos de diálogo, al ritmo de la boca del sombrero. Con movimiento reducido, el texto aparece de inmediato. Mmerf mago abre la guía en cualquier pantalla. Responde con el ratón o las teclas del 1 al 6. Toca el sombrero durante el cuestionario para recibir pistas y al final para cambiar de modelo. Puedes volver atrás y corregir respuestas. Al cerrar o empezar otra partida se descartan las respuestas. Funciona sin conexión. [Interfaz](app/ui.js)
 
@@ -31,6 +31,8 @@ Las [57 frases en español](app/questions.js) son una creación divulgativa de D
 | Mezcla gaussiana | Aprende cuatro grupos que pueden solaparse y elige el de mayor probabilidad bajo el modelo. [Metodología](investigacion/05-modelos-entrenados.md) |
 
 El botón **?** de cada modalidad abre su regla de cálculo, un ejemplo y los pesos o los centros de las casas. Al cambiar de modalidad se reutilizan las mismas respuestas. Cada barra muestra un percentil respecto a los 18.501 perfiles de referencia para esa casa y modalidad. [Calibración](calibrar_app.py) · [Puntuaciones](app/score.js)
+
+En **Mezcla gaussiana**, cuando varias casas quedan a 5 puntos porcentuales o menos de la primera, puedes elegir una finalista, descartar una o seguir sin preferencia. La pregunta afecta al veredicto y la tabla conserva las probabilidades del modelo. [Desempate por preferencia](investigacion/05-modelos-entrenados.md#desempate-por-preferencia-personal) · [Decisiones con LLM as judge](investigacion/01-metodologia.md#decisiones-con-llm-as-judge)
 
 ### Ejecutar la aplicación desde el código
 

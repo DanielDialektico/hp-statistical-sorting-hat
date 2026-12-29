@@ -5,6 +5,7 @@ const labels = ['Nada','Muy poco','Poco','Bastante','Mucho','Muchísimo']
 const hints = ['Piensa en lo que harías si nadie te viera.', 'Aquí no hay respuestas correctas.', 'Puedes usar las teclas del 1 al 6.', 'La primera intuición también cuenta.']
 const colors = {Gryffindor:'#ff7462', Ravenclaw:'#75cefb', Hufflepuff:'#ffcd59', Slytherin:'#75dfaa'}
 let answers, index, model='Literario', hint=0
+let preference = null
 function wizard(){
   return '<button id="wizard" title="Mmerf explica cómo funciona" aria-label="Mmerf explica cómo funciona"><img src="mmerf_mago.png" alt="Mmerf mago"></button>'
 }
@@ -106,7 +107,7 @@ function magic(){
   }
 }
 function home(){
-  answers=[]; index=0; model='Literario'; hint=0
+  answers=[]; index=0; model='Literario'; hint=0; preference=null
   main.className='home'
   main.innerHTML=wizard()+scene()+'<section><small>✦ &nbsp; CUATRO CASAS &nbsp; ✦</small><h1>El Sombrero Seleccionador</h1><p>¿Qué casa refleja mejor tus valores?</p><button class="gold" id="start">Comenzar &nbsp; →</button><footer>57 preguntas &nbsp; · &nbsp; 5 modalidades &nbsp; · &nbsp; Sin conexión</footer></section>'
   $('hat').onclick=$('start').onclick=quiz
@@ -129,6 +130,7 @@ function draw(){
   for(const b of $('choices').children) b.setAttribute('aria-pressed', +b.value===answers[index])
 }
 function pick(n){
+  if (answers[index] !== n) preference = null
   answers[index++]=n
   if(index===57 || answers.length===57) results()
   else draw()
@@ -165,9 +167,9 @@ const modelHelp = {
     summary: 'Elige el grupo con mayor probabilidad según la mezcla.',
     rule: 'La mezcla gaussiana aprende cuatro grupos que pueden solaparse. Usa tus cuatro afinidades literarias y tiene en cuenta la dispersión, las correlaciones y el peso de cada grupo.',
     exampleInput: 'Imagina que el modelo te asigna probabilidades de grupo de 55 %, 25 %, 15 % y 5 %.',
-    example: 'Gana el grupo con 55 %. Esa cifra expresa pertenencia al grupo estadístico dentro de la mezcla.',
+    example: 'Gana el grupo con 55 %. Con una diferencia de 5 puntos porcentuales o menos, el Sombrero te pregunta tu preferencia entre las finalistas.',
     metric: 'PROB. DEL GRUPO',
-    result: 'Gana la probabilidad de grupo más alta. El percentil compara tu puntuación con la muestra. Las casas son nombres asignados a los grupos.'
+    result: 'El veredicto parte de la mayor probabilidad. Si varias casas quedan a 5 puntos porcentuales o menos de la primera, puedes desempatar. Los percentiles comparan cada grupo con la muestra.'
   }
 }
 
@@ -215,6 +217,58 @@ function openModelGuide(name) {
   dialog.scrollTop = 0
 }
 
+function preferencePanel(finalists) {
+  if (!finalists.length) return ''
+  if (preference) {
+    const note = preference.action === 'prefer' ? `Preferencia personal por ${preference.house}.`
+      : preference.action === 'exclude' ? `Pediste descartar ${preference.house}.`
+      : 'Continuaste sin indicar una preferencia.'
+    return `<div class="line preference-note">
+      <span>${note}</span>
+      <button id="edit-preference" type="button">Cambiar preferencia</button>
+    </div>`
+  }
+  const options = action => finalists.map(row =>
+    `<option value="${action}:${row.house}">${row.house} · ${fmt(row.rank * 100, 2)} %</option>`
+  ).join('')
+  return `<form id="tie-preference" aria-labelledby="preference-title">
+    <h3 id="preference-title">¿Tienes alguna casa de preferencia?</h3>
+    <p>Las finalistas están a 5 puntos porcentuales o menos de la primera.</p>
+    <label for="preferred-house">Elige una casa o indica cuál quieres descartar.</label>
+    <select id="preferred-house" required>
+      <option value="" selected disabled>Selecciona una opción</option>
+      <optgroup label="Prefiero esta casa">
+        ${options('prefer')}
+      </optgroup>
+      <optgroup label="Quiero descartar esta casa">
+        ${options('exclude')}
+      </optgroup>
+    </select>
+    <div class="line">
+      <button type="button" id="skip-preference">Sin preferencia</button>
+      <button type="submit" class="gold">Aplicar</button>
+    </div>
+  </form>`
+}
+
+function bindPreferenceControls() {
+  const update = value => {
+    preference = value
+    results()
+    const focusTarget = preference ? $('verdict') : $('preferred-house')
+    focusTarget?.focus()
+  }
+  if ($('tie-preference')) {
+    $('tie-preference').onsubmit = event => {
+      event.preventDefault()
+      const [action, house] = $('preferred-house').value.split(':')
+      update({action, house})
+    }
+    $('skip-preference').onclick = () => update({action: 'skip'})
+  }
+  if ($('edit-preference')) $('edit-preference').onclick = () => update(null)
+}
+
 function results(){
   main.className='playing result'
   const rows=score(answers,model)
@@ -222,15 +276,17 @@ function results(){
   const kind = reference.models[model].kind
   const help = modelHelp[model]
   const close = kind ? [] : rows.slice(1).filter(row => top.rank - row.rank < reference.margin)
-  const tied = rows.slice(1).filter(row => top.rank - row.rank < 1e-12)
-  const tie = tied.length > 0
-  const verdict = !top ? 'Sin casa definida' : tie
-    ? 'Empate · ' + [top, ...tied].map(row => row.house).join(' y ')
-    : top.house
-  const houseColor = top && !tie ? colors[top.house] : 'inherit'
+  const finalists = kind === 'gmm' ? gaussianFinalists(rows) : []
+  const awaitingPreference = finalists.length > 0 && !preference
+  const winners = resolveVerdict(rows, finalists, preference)
+  const tie = winners.length > 1
+  const verdict = !top ? 'Sin casa definida' : awaitingPreference ? 'El Sombrero duda'
+    : tie ? 'Empate · ' + winners.map(row => row.house).join(' y ')
+    : winners[0].house
+  const houseColor = top && !tie && !awaitingPreference ? colors[winners[0].house] : 'inherit'
   const dialogue = `<div class="speech">
     <span class="speaker">El Sombrero · Veredicto</span>
-    <h2 id="verdict" aria-live="polite" style="color:${houseColor}">${verdict}</h2>
+    <h2 id="verdict" tabindex="-1" aria-live="polite" style="color:${houseColor}">${verdict}</h2>
   </div>`
   let body='<p>Las diez prioridades tienen la misma puntuación. Puedes revisar tus respuestas.</p>'
   if(top){
@@ -263,10 +319,11 @@ function results(){
       </div>
     </nav>
     <footer>${modelHelp[model].summary}</footer>
-    ${dialogue}${body}
+    ${dialogue}${preferencePanel(finalists)}${body}
     <div class="actions"><button id="edit">← Revisar</button><button id="reset" class="gold">Nueva partida</button></div>
   </section>`
   showDialogue($('verdict'))
+  bindPreferenceControls()
   for (const button of main.querySelectorAll('[data-model]')) {
     button.onclick = () => {
       model = button.dataset.model
